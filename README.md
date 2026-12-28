@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MADE
 A curated creative marketplace (learning project).
 
@@ -11,3 +12,6 @@ Storefront, search/filter/sort, wishlist, cart, simulated checkout, order histor
 Not built: creator dashboard, accounts, administration.
 Limitations: stock is not reduced after an order; product art is simple demo SVG.
 orders.html also serves as the confirmation page.
+=======
+# made
+>>>>>>> 1b8e6f15805a19867a84b57ccbdcc504cbe49b2d
