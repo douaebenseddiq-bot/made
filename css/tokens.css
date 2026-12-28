@@ -1,0 +1,15 @@
+/* Shared design values: a two-ink print studio. */
+:root {
+  color-scheme: light;
+  --paper: #f4f6f3; --surface: #fff; --ink: #171a2b; --muted: #535a6e; --line: #d3d8d0;
+  --blue: #2338c9; --on-blue: #fff; --pink: #ff86ab;
+  --font-title: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-text: Avenir, "Segoe UI", system-ui, sans-serif;
+  --space-1: .25rem; --space-2: .5rem; --space-3: 1rem; --space-4: 1.5rem; --space-5: 2.5rem; --space-6: 4.5rem;
+  --radius: 3px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #11142a; --surface: #1a1e3a; --ink: #eef0fa; --muted: #b3b8d4; --line: #323862;
+  --blue: #9dabff; --on-blue: #11142a; --pink: #ff86ab;
+}

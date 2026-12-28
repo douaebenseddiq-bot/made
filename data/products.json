@@ -1,0 +1,116 @@
+{
+  "categories": [
+    {
+      "id": "cat-prints",
+      "name": "Prints"
+    },
+    {
+      "id": "cat-objects",
+      "name": "Objects"
+    }
+  ],
+  "creators": [
+    {
+      "id": "c001",
+      "name": "Noor Vale",
+      "bio": "Prints inspired by the coast."
+    },
+    {
+      "id": "c002",
+      "name": "Sami Orel",
+      "bio": "Small objects, shaped by hand."
+    }
+  ],
+  "products": [
+    {
+      "id": "p001",
+      "name": "Tide Study",
+      "description": "A print of layered waves.",
+      "price": 2500,
+      "categoryId": "cat-prints",
+      "creatorId": "c001",
+      "images": [
+        "assets/p001.svg"
+      ],
+      "stock": 8,
+      "tags": [
+        "sea"
+      ],
+      "featured": true
+    },
+    {
+      "id": "p002",
+      "name": "Night Harbour",
+      "description": "An illustrated harbour poster.",
+      "price": 3200,
+      "categoryId": "cat-prints",
+      "creatorId": "c001",
+      "images": [
+        "assets/p002.svg"
+      ],
+      "stock": 0,
+      "tags": [
+        "sea"
+      ],
+      "featured": false
+    },
+    {
+      "id": "p003",
+      "name": "Pebble Dish",
+      "description": "A small ceramic dish.",
+      "price": 1800,
+      "categoryId": "cat-objects",
+      "creatorId": "c002",
+      "images": [
+        "assets/p003.svg"
+      ],
+      "stock": 3,
+      "tags": [
+        "ceramic"
+      ],
+      "featured": true
+    },
+    {
+      "id": "p004",
+      "name": "Morning Fold",
+      "description": "A geometric sunrise print.",
+      "price": 2800,
+      "categoryId": "cat-prints",
+      "creatorId": "c001",
+      "images": [
+        "assets/p004.svg"
+      ],
+      "stock": 5,
+      "tags": [],
+      "featured": true
+    },
+    {
+      "id": "p005",
+      "name": "Harbour Cup",
+      "description": "A hand-thrown ceramic cup.",
+      "price": 2400,
+      "categoryId": "cat-objects",
+      "creatorId": "c002",
+      "images": [
+        "assets/p005.svg"
+      ],
+      "stock": 6,
+      "tags": [],
+      "featured": false
+    },
+    {
+      "id": "p006",
+      "name": "Field Calendar",
+      "description": "An illustrated wall calendar.",
+      "price": 2200,
+      "categoryId": "cat-prints",
+      "creatorId": "c001",
+      "images": [
+        "assets/p006.svg"
+      ],
+      "stock": 10,
+      "tags": [],
+      "featured": true
+    }
+  ]
+}

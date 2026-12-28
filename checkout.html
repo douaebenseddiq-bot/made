@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | MADE</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/pages/checkout.js"></script>
+</head>
+<body>
+  <header class="container nav" id="site-header"></header>
+  <main class="container">
+    <h1>Checkout</h1>
+    <p><strong>Simulation:</strong> no payment is taken and nothing is sent.</p>
+    <p id="summary" role="status"></p>
+    <form id="checkout">
+      <label class="field">Name <input name="name" autocomplete="name" required pattern=".*\S.*"></label>
+      <label class="field">Email <input name="email" type="email" autocomplete="email" required></label>
+      <p><button class="button">Place simulated order</button></p>
+    </form>
+  </main>
+</body>
+</html>

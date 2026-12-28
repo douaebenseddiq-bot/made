@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My studio | MADE</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/pages/studio.js"></script>
+</head>
+<body>
+  <header class="container nav" id="site-header"></header>
+  <main class="container">
+    <h1>My studio</h1>
+    <div id="mine"></div>
+    <h2 id="form-title">Add a product</h2>
+    <form id="product">
+      <input type="hidden" name="id">
+      <label class="field">Name <input name="name" required pattern=".*\S.*"></label>
+      <label class="field">Description <textarea name="description" required></textarea></label>
+      <label class="field">Price in euros <input name="price" type="number" min="0.01" step="0.01" required></label>
+      <label class="field">Stock <input name="stock" type="number" min="0" step="1" required></label>
+      <label class="field">Category <select name="categoryId"></select></label>
+      <label class="field">Artwork <select name="image"></select></label>
+      <p><button class="button">Save product</button> <button type="reset" class="button button--secondary">Cancel</button></p>
+    </form>
+  </main>
+</body>
+</html>

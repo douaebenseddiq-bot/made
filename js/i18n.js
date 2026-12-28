@@ -1,0 +1,228 @@
+// Interface translation. English text in the page is the key; product content is left as written.
+const WORDS = `
+Search|Recherche|بحث
+Rows per page|Lignes par page|صفوف لكل صفحة
+Export CSV|Exporter en CSV|تصدير CSV
+Previous|Précédent|السابق
+Next|Suivant|التالي
+Actions|Actions|إجراءات
+Usage|Utilisation|الاستخدام
+In use|Utilisé|مستخدم
+Unused|Inutilisé|غير مستخدم
+Availability|Disponibilité|التوفر
+In stock|En stock|متوفر
+Order|Commande|الطلب
+Date|Date|التاريخ
+Total|Total|المجموع
+Role|Rôle|الدور
+Registered|Inscrit|مسجل
+Price|Prix|السعر
+Units|Unités|الوحدات
+Period|Période|الفترة
+All time|Depuis le début|كل الوقت
+Last 7 days|7 derniers jours|آخر 7 أيام
+Last 30 days|30 derniers jours|آخر 30 يوما
+Last 90 days|90 derniers jours|آخر 90 يوما
+Revenue|Chiffre d’affaires|الإيرادات
+Revenue over time|Évolution des ventes|الإيرادات عبر الزمن
+Units sold by product|Unités vendues par produit|الوحدات المباعة حسب المنتج
+Revenue by category|Ventes par catégorie|الإيرادات حسب الفئة
+Top clients|Meilleurs clients|أفضل الزبائن
+Price and units sold|Prix et unités vendues|السعر والوحدات المباعة
+No sales in this period.|Aucune vente sur cette période.|لا مبيعات في هذه الفترة.
+Home|Accueil|الرئيسية
+Catalog|Catalogue|المتجر
+Cart|Panier|السلة
+Orders|Commandes|الطلبات
+My studio|Mon atelier|مشغلي
+Dashboard|Tableau de bord|لوحة التحكم
+Products|Produits|المنتجات
+Categories|Catégories|الفئات
+Creators|Créateurs|المبدعون
+Users|Utilisateurs|المستخدمون
+Log in|Connexion|تسجيل الدخول
+Log out|Déconnexion|تسجيل الخروج
+Sign up|Inscription|إنشاء حساب
+Menu|Menu|القائمة
+My profile|Mon profil|ملفي الشخصي
+Language|Langue|اللغة
+Dark mode|Mode sombre|الوضع الداكن
+Skip to content|Aller au contenu|انتقل إلى المحتوى
+Switch to buying|Passer en mode achat|التبديل إلى الشراء
+Switch to selling|Passer en mode vente|التبديل إلى البيع
+You are offline. Saved pages still work.|Vous êtes hors ligne. Les pages enregistrées fonctionnent.|أنت غير متصل. الصفحات المحفوظة تعمل.
+A student demo marketplace. Products, creators and checkout are fictional.|Une place de marché étudiante de démonstration. Produits, créateurs et paiement sont fictifs.|متجر تجريبي لطلاب. المنتجات والمبدعون والدفع خياليون.
+Independent studios, small runs|Ateliers indépendants, petites séries|ورشات مستقلة وكميات محدودة
+Original work, by the people who|Des œuvres originales, par ceux qui|أعمال أصلية من صنع
+make it.|les créent.|مبدعيها.
+Prints and handmade objects you won’t find on a supermarket shelf.|Des affiches et objets faits main introuvables en supermarché.|مطبوعات وقطع يدوية لن تجدها في المتاجر الكبرى.
+Shop the collection|Voir la collection|تسوق المجموعة
+Featured this week|À la une cette semaine|مختارات الأسبوع
+Meet the makers|Rencontrez les créateurs|تعرف على المبدعين
+Loading...|Chargement...|جار التحميل...
+Products could not be loaded. Please reload the page.|Impossible de charger les produits. Rechargez la page.|تعذر تحميل المنتجات. أعد تحميل الصفحة.
+Search (press /)|Recherche (touche /)|بحث (اضغط /)
+Category|Catégorie|الفئة
+All|Toutes|الكل
+Sort|Trier|ترتيب
+Default|Par défaut|افتراضي
+Price: low to high|Prix croissant|السعر: من الأقل
+Price: high to low|Prix décroissant|السعر: من الأعلى
+Name|Nom|الاسم
+In stock only|En stock uniquement|المتوفر فقط
+Clear filters|Effacer les filtres|مسح المرشحات
+No results. Try another search or category.|Aucun résultat. Essayez autre chose.|لا توجد نتائج. جرب بحثا آخر.
+Prints|Affiches|مطبوعات
+Objects|Objets|قطع
+Add to cart|Ajouter au panier|أضف إلى السلة
+Sold out|Épuisé|نفد
+All stock in cart|Tout le stock est au panier|كل المخزون في السلة
+♡ Save|♡ Enregistrer|♡ حفظ
+♥ Saved|♥ Enregistré|♥ محفوظ
+Saved to wishlist|Ajouté aux favoris|أضيف إلى المفضلة
+Removed from wishlist|Retiré des favoris|أزيل من المفضلة
+Your browser blocked saving.|Votre navigateur a bloqué l’enregistrement.|منع المتصفح الحفظ.
+Back to catalog|Retour au catalogue|العودة إلى المتجر
+By|Par|من
+Product not found|Produit introuvable|المنتج غير موجود
+Go to the catalog to choose a product.|Choisissez un produit dans le catalogue.|اختر منتجا من المتجر.
+Creator not found|Créateur introuvable|المبدع غير موجود
+Choose a creator from the homepage.|Choisissez un créateur sur l’accueil.|اختر مبدعا من الرئيسية.
+Your cart is empty.|Votre panier est vide.|سلتك فارغة.
+Browse the catalog|Parcourir le catalogue|تصفح المتجر
+Go to checkout|Passer la commande|إتمام الطلب
+Remove|Retirer|إزالة
+Checkout|Paiement|الدفع
+Simulation:|Simulation :|محاكاة:
+no payment is taken and nothing is sent.|aucun paiement ni envoi.|لا دفع ولا إرسال.
+Email|E-mail|البريد الإلكتروني
+Place simulated order|Valider la commande simulée|تأكيد الطلب التجريبي
+The order could not be saved.|La commande n’a pas pu être enregistrée.|تعذر حفظ الطلب.
+Your orders|Vos commandes|طلباتك
+No orders yet.|Aucune commande.|لا توجد طلبات.
+Removed product|Produit supprimé|منتج محذوف
+My cart|Mon panier|سلتي
+Wishlist|Favoris|المفضلة
+My wishlist|Mes favoris|مفضلتي
+My orders|Mes commandes|طلباتي
+See my order history|Voir l’historique|عرض سجل الطلبات
+Nothing saved yet.|Rien d’enregistré.|لا يوجد شيء محفوظ.
+Edit cart|Modifier le panier|تعديل السلة
+Account|Compte|الحساب
+Creator|Créateur|مبدع
+Client|Client|زبون
+Creator log in|Connexion créateur|دخول المبدعين
+Client log in|Connexion client|دخول الزبائن
+For makers who sell on MADE.|Pour les créateurs qui vendent sur MADE.|للمبدعين الذين يبيعون على MADE.
+Here to buy?|Vous venez acheter ?|جئت للشراء؟
+New here?|Nouveau ?|جديد هنا؟
+Create an account|Créer un compte|أنشئ حسابا
+Do you sell on MADE?|Vous vendez sur MADE ?|هل تبيع على MADE؟
+Create your account|Créez votre compte|أنشئ حسابك
+Already have an account?|Déjà un compte ?|لديك حساب؟
+Password|Mot de passe|كلمة المرور
+Password (8 characters or more)|Mot de passe (8 caractères minimum)|كلمة المرور (8 أحرف على الأقل)
+Confirm password|Confirmez le mot de passe|تأكيد كلمة المرور
+Enter your name.|Saisissez votre nom.|أدخل اسمك.
+Enter a valid email, like name@example.com.|E-mail valide requis, ex. name@example.com.|أدخل بريدا صحيحا مثل name@example.com.
+Enter your password.|Saisissez votre mot de passe.|أدخل كلمة المرور.
+Use at least 8 characters.|Au moins 8 caractères.|استخدم 8 أحرف على الأقل.
+The passwords do not match.|Les mots de passe diffèrent.|كلمتا المرور غير متطابقتين.
+Wrong email or password.|E-mail ou mot de passe incorrect.|البريد أو كلمة المرور خطأ.
+An account with this email already exists. Log in instead.|Ce compte existe déjà. Connectez-vous.|هذا الحساب موجود. سجل الدخول.
+This is a client account. Use the client log in.|Compte client : utilisez la connexion client.|هذا حساب زبون. استخدم دخول الزبائن.
+This is a creator account. Use the creator log in.|Compte créateur : utilisez la connexion créateur.|هذا حساب مبدع. استخدم دخول المبدعين.
+Add a product|Ajouter un produit|إضافة منتج
+Description|Description|الوصف
+Price in euros|Prix en euros|السعر باليورو
+Stock|Stock|المخزون
+Artwork|Illustration|الصورة
+Save product|Enregistrer le produit|حفظ المنتج
+Cancel|Annuler|إلغاء
+Edit|Modifier|تعديل
+Delete|Supprimer|حذف
+No products yet. Add your first one below.|Aucun produit. Ajoutez le premier.|لا منتجات بعد. أضف أول منتج.
+Add|Ajouter|إضافة
+Save|Enregistrer|حفظ
+Saved|Enregistré|تم الحفظ
+Deleted|Supprimé|تم الحذف
+Biography|Biographie|نبذة
+Product|Produit|المنتج
+Quantity|Quantité|الكمية
+Status|Statut|الحالة
+Pending|En attente|قيد الانتظار
+Shipped|Expédiée|تم الشحن
+Cancelled|Annulée|ملغاة
+Guest|Invité|ضيف
+Demo account|Compte de démonstration|حساب تجريبي
+Nothing here yet.|Rien pour le moment.|لا يوجد شيء بعد.
+Delete this item? This cannot be undone.|Supprimer cet élément ? Action irréversible.|حذف هذا العنصر؟ لا يمكن التراجع.
+It is still used by a product.|Encore utilisé par un produit.|ما زال مستخدما في منتج.
+Please check this field.|Vérifiez ce champ.|تحقق من هذا الحقل.`;
+
+const PATTERNS = [
+  [/^Page (\d+) of (\d+)$/, "Page $1 sur $2", "صفحة $1 من $2"],
+  [/^(\d+) results$/, "$1 résultats", "النتائج: $1"],
+  [/^Cart \((\d+)\)$/, "Panier ($1)", "السلة ($1)"],
+  [/^(\d+) shown$/, "$1 affichés", "المعروض: $1"],
+  [/^(.*?)(\d+) in stock$/, "$1$2 en stock", "$1$2 في المخزون"],
+  [/^Total: (.+)$/, "Total : $1", "المجموع: $1"],
+  [/^(.+) added to cart$/, "$1 ajouté au panier", "أضيف $1 إلى السلة"],
+  [/^(.+) saved$/, "$1 enregistré", "تم حفظ $1"],
+  [/^(.+) deleted$/, "$1 supprimé", "تم حذف $1"],
+  [/^Delete (.+)\? This cannot be undone\.$/, "Supprimer $1 ? Action irréversible.", "حذف $1؟ لا يمكن التراجع."],
+  [/^Edit (.+)$/, "Modifier : $1", "تعديل: $1"],
+  [/^Quantity \(max (\d+)\)$/, "Quantité (max $1)", "الكمية (الأقصى $1)"],
+  [/^Increase quantity of (.+)$/, "Augmenter la quantité : $1", "زيادة كمية $1"],
+  [/^Decrease quantity of (.+)$/, "Réduire la quantité : $1", "إنقاص كمية $1"],
+  [/^(\d+) item\(s\), total (.+)$/, "$1 article(s), total $2", "عدد القطع $1، المجموع $2"],
+  [/^Simulated order (.+) confirmed\.$/, "Commande simulée $1 confirmée.", "تم تأكيد الطلب التجريبي $1."],
+  [/^(\d+ × .+) each$/, "$1 l’unité", "$1 للقطعة"],
+  [/^Artwork: (.+)$/, "Illustration : $1", "صورة: $1"],
+  [/^Artwork (\d+)$/, "Illustration $1", "صورة $1"],
+];
+
+export const lang = document.documentElement.lang;
+const column = { fr: 1, ar: 2 }[lang];
+const dictionary = new Map(WORDS.trim().split("\n").map((line) => {
+  const parts = line.split("|");
+  return [parts[0], parts[column]];
+}));
+
+export function t(text) {
+  const key = text.trim();
+  if (!column || !key) return text;
+  let result = dictionary.get(key);
+  if (!result) {
+    const match = PATTERNS.find(([pattern]) => pattern.test(key));
+    if (match) result = key.replace(match[0], match[column]);
+  }
+  return result ? text.replace(key, () => result) : text;
+}
+
+function translate(node) {
+  if (node.nodeType === Node.TEXT_NODE) {
+    const next = t(node.nodeValue);
+    if (next !== node.nodeValue) node.nodeValue = next;
+  } else if (node.nodeType === Node.ELEMENT_NODE && !node.matches("script, textarea, [data-no-translate]")) {
+    for (const name of ["aria-label", "placeholder", "title"]) {
+      const value = node.getAttribute(name);
+      if (value && t(value) !== value) node.setAttribute(name, t(value));
+    }
+    node.childNodes.forEach(translate);
+  }
+}
+
+if (column) {
+  translate(document.body);
+  document.title = t(document.title.replace(" | MADE", "")) + (document.title.includes(" | ") ? " | MADE" : "");
+  new MutationObserver((changes) => {
+    for (const change of changes) {
+      if (change.type === "characterData") translate(change.target);
+      else change.addedNodes.forEach(translate);
+    }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  // The browser's own form messages follow the chosen language too.
+  document.addEventListener("invalid", (e) => e.target.setCustomValidity(t("Please check this field.")), true);
+  document.addEventListener("input", (e) => e.target.setCustomValidity?.(""), true);
+}

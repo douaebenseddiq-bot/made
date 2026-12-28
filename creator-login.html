@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator log in | MADE</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/pages/auth.js"></script>
+</head>
+<body>
+  <header class="container nav" id="site-header"></header>
+  <main class="container">
+    <h1>Creator log in</h1>
+    <p>For makers who sell on MADE.</p>
+    <form id="auth" data-portal="creator" novalidate>
+      <label class="field">Email <input name="email" type="email" autocomplete="email" aria-describedby="email-error"></label>
+      <p class="error" id="email-error"></p>
+      <label class="field">Password <input name="password" type="password" autocomplete="current-password" aria-describedby="password-error"></label>
+      <p class="error" id="password-error"></p>
+      <p><button class="button">Log in</button></p>
+      <p class="error" id="form-error" role="alert"></p>
+    </form>
+    <p>Here to buy? <a href="login.html">Client log in</a></p>
+  </main>
+</body>
+</html>
