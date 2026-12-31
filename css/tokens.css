@@ -1,20 +1,18 @@
-/* Shared design values: a warm gallery: cream, ink and burnt orange. */
 :root {
-  /* Light: storm grey page, deep navy surfaces. Red is the accent in both. */
   color-scheme: light;
-  --navy: #171513; --storm: #2b2723; --red: #b83d0b;
-  --paper: #f5ede3; --ink: #171513; --muted: #5c554e; --line: #d9ccbd;
-  --blue: #9a3208; --on-blue: #fff; --pink: var(--red);
-  --surface: #fbf7f1; --surface-ink: #171513; --surface-muted: #5c554e; --surface-accent: #9a3208; --surface-line: #d9ccbd;
-  --c1: #b83d0b; --c2: #e8772e; --c3: #1f3550; --c4: #56704f; --c5: #c59a6d; --c6: #6d655d;
-  --font-title: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --font-text: Avenir, "Segoe UI", system-ui, sans-serif;
-  --space-1: .25rem; --space-2: .5rem; --space-3: 1rem; --space-4: 1.5rem; --space-5: 2.5rem; --space-6: 4.5rem;
-  --radius: 8px;
+  --paper:#fbf8f1; --surface:#fffdf8; --wash:#f3ebdd; --line:#d8cfc0;
+  --ink:#1c1915; --muted:#665d53; --accent:#a73710; --rust:#b23b12; --white:#fff;
+  --c1:var(--accent); --c2:#346458; --c3:#74518b; --c4:#92650c; --c5:#245491; --c6:#705551;
+  --font-title: Georgia,"Times New Roman",serif;
+  --font-text:"Segoe UI",Arial,sans-serif;
+  --space-1:.25rem; --space-2:.5rem; --space-3:1rem; --space-4:1.5rem; --space-5:2.5rem; --space-6:4.5rem;
+  --gap:clamp(.8rem,2vw,2rem); --gutter:max(5.6vw,(100% - 84rem)/2);
+  --section:clamp(2rem,4.3vw,5rem); --radius:4px; --nav-height:5.5rem;
 }
 :root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #171513; --ink: #f5ede3; --muted: #c9bdb0; --line: #4a433c;
-  --blue: #ff9a6b; --surface: #24201d; --surface-ink: #f5ede3; --surface-muted: #c9bdb0; --surface-accent: #ff9a6b; --surface-line: #4a433c;
-  --c3: #9db4d6; --c4: #93b08a; --c6: #b5aba1;
+  color-scheme:dark;
+  --paper:#171513; --surface:#24201d; --wash:#2d2620; --line:#51483e;
+  --ink:#fff7e9; --muted:#d1c5b6; --accent:#ff9868;
+  --c2:#8dcbb5; --c3:#d2a4ea; --c4:#eac673; --c5:#a7c9f9; --c6:#efadab;
 }
+@media(max-width:48rem){:root{--nav-height:4.4rem;--gutter:4.5vw}}

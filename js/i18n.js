@@ -120,7 +120,7 @@ Loading...|Chargement...|جار التحميل...
 Products could not be loaded. Please reload the page.|Impossible de charger les produits. Rechargez la page.|تعذر تحميل المنتجات. أعد تحميل الصفحة.
 Search (press /)|Recherche (touche /)|بحث (اضغط /)
 Category|Catégorie|الفئة
-All|Toutes|الكل
+All|Tout|الكل
 Sort|Trier|ترتيب
 Default|Par défaut|افتراضي
 Price: low to high|Prix croissant|السعر: من الأقل

@@ -2,7 +2,7 @@ import { cartCount } from "../services/shop.js";
 import { auth } from "../services/auth.js";
 import { site } from "../config.js";
 import { link, icon } from "./ui.js";
-import { t } from "../i18n.js";
+import "../i18n.js";
 
 class Header {
   constructor(root) {
@@ -34,6 +34,7 @@ class Header {
         <a href="${user ? "profile" : "login"}.html" aria-label="${user ? "My profile" : "Log in"}">${icon("profile")}</a>
       </div>`;
     this.root.querySelector(".brand").textContent = site.brand;
+    this.root.querySelector("nav").dir = document.documentElement.dir;
     this.root.querySelector("nav").prepend(...site.menu.map(link));
     if (user) this.root.querySelector(".tools a:last-child").title = user.name;
     const page = location.pathname.split("/").pop() || "index.html";
