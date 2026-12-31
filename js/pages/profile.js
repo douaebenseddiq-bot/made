@@ -9,8 +9,8 @@ function renderCart() {
   const root = document.querySelector("#my-cart");
   if (!cart.length) return root.replaceChildren(el("p", {}, "Your cart is empty."));
   root.replaceChildren(
-    el("ul", {}, ...cart.map((i) => el("li", {}, `${i.quantity} × ${findProduct(i.productId).name}`))),
-    el("p", {}, `Total: ${formatPrice(cartTotal())}. `, el("a", { href: "cart.html" }, "Edit cart")));
+    el("ul", {}, ...cart.map((i) => el("li", {}, `${i.quantity} × ${findProduct(i.productId).name} ${i.size ?? ""}`))),
+    el("p", {}, `Total: ${formatPrice(cartTotal())}. `, ""));
 }
 
 function renderWishlist() {

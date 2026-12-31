@@ -1,3 +1,4 @@
+import { t } from "../i18n.js";
 import { products, categories } from "../data/products.js";
 import { renderNav } from "../components/nav.js";
 import { createProductCard, creatorName } from "../components/product-card.js";
@@ -24,7 +25,7 @@ function render() {
   const result = products.filter((p) =>
     (!stock.checked || p.stock > 0) &&
     (!category.value || p.categoryId === category.value) &&
-    [p.name, creatorName(p.creatorId), ...p.tags].join(" ").toLowerCase().includes(term));
+    [p.name, creatorName(p.creatorId), t(categories.find(c => c.id === p.categoryId)?.name ?? ""), ...p.tags].join(" ").toLowerCase().includes(term));
   if (sorters[sort.value]) result.sort(sorters[sort.value]);
   document.querySelector("#catalog").replaceChildren(...result.slice((page = Math.max(1, Math.min(page, Math.ceil(result.length / PER_PAGE)))) * PER_PAGE - PER_PAGE, page * PER_PAGE).map(createProductCard));
   renderPager(document.querySelector("#pager"), page, Math.ceil(result.length / PER_PAGE), (next) => { page = next; render(); });

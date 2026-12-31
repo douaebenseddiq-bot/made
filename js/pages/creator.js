@@ -9,5 +9,7 @@ const creator = creators.find((c) => c.id === id);
 document.querySelector("#name").textContent = creator?.name ?? "Creator not found";
 document.querySelector("#bio").textContent = creator?.bio ?? "Choose a creator from the homepage.";
 document.title = `${creator?.name ?? "Creator not found"} | ${site.brand}`;
-document.querySelector("#works")
-  .append(...products.filter((p) => p.creatorId === id).map(createProductCard));
+const works = products.filter(p => p.creatorId === id);
+const grid = document.querySelector("#works");
+if (works.length) grid.append(...works.map(createProductCard));
+else if (creator) grid.textContent = "Nothing here yet.";

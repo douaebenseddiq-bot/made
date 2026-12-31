@@ -30,13 +30,17 @@
       "categoryId": "cat-prints",
       "creatorId": "c001",
       "images": [
-        "assets/p001.svg"
+        "assets/p001.webp"
       ],
       "stock": 8,
       "tags": [
         "sea"
       ],
-      "featured": true
+      "featured": true,
+      "sizes": [
+        "21 × 30 cm",
+        "30 × 40 cm"
+      ]
     },
     {
       "id": "p002",
@@ -52,7 +56,11 @@
       "tags": [
         "sea"
       ],
-      "featured": false
+      "featured": false,
+      "sizes": [
+        "21 × 30 cm",
+        "30 × 40 cm"
+      ]
     },
     {
       "id": "p003",
@@ -62,7 +70,7 @@
       "categoryId": "cat-objects",
       "creatorId": "c002",
       "images": [
-        "assets/p003.svg"
+        "assets/p003.webp"
       ],
       "stock": 3,
       "tags": [
@@ -78,11 +86,15 @@
       "categoryId": "cat-prints",
       "creatorId": "c001",
       "images": [
-        "assets/p004.svg"
+        "assets/p004.webp"
       ],
       "stock": 5,
       "tags": [],
-      "featured": true
+      "featured": true,
+      "sizes": [
+        "21 × 30 cm",
+        "30 × 40 cm"
+      ]
     },
     {
       "id": "p005",
@@ -92,11 +104,11 @@
       "categoryId": "cat-objects",
       "creatorId": "c002",
       "images": [
-        "assets/p005.svg"
+        "assets/p005.webp"
       ],
       "stock": 6,
       "tags": [],
-      "featured": false
+      "featured": true
     },
     {
       "id": "p006",
@@ -110,7 +122,7 @@
       ],
       "stock": 10,
       "tags": [],
-      "featured": true
+      "featured": false
     }
   ]
 }

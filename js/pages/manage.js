@@ -50,7 +50,7 @@ const TABLES = {
   },
   orders: {
     columns: [col("Order", (x) => x.order.id), col("Client", owner, { person: true }),
-      col("Date", (x) => Date.parse(x.order.date), { format: (v) => new Date(v).toLocaleDateString("en-IE") }),
+      col("Date", (x) => Date.parse(x.order.date), { format: (v) => new Date(v).toLocaleDateString(document.documentElement.lang) }),
       col("Total", (x) => x.order.total, { format: formatPrice }),
       col("Status", (x) => t(x.order.status ?? "Pending"))],
     filters: [{ label: "Status", options: STATUS, test: (x, v) => (x.order.status ?? "Pending") === v },

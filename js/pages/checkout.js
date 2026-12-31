@@ -1,6 +1,6 @@
 import { renderNav } from "../components/nav.js";
 import { formatPrice } from "../components/product-card.js";
-import { cartCount, cartTotal, placeOrder } from "../services/shop.js";
+import { getCart, findProduct, cartCount, cartTotal, placeOrder } from "../services/shop.js";
 
 renderNav();
 const form = document.querySelector("#checkout");
@@ -8,6 +8,11 @@ const summary = document.querySelector("#summary");
 
 if (cartCount()) {
   summary.textContent = `${cartCount()} item(s), total ${formatPrice(cartTotal())}`;
+  summary.before(...getCart().map(item => {
+    const row = document.createElement("p");
+    row.textContent = `${item.quantity} × ${findProduct(item.productId).name} ${item.size} · ${formatPrice(findProduct(item.productId).price * item.quantity)}`;
+    return row;
+  }));
 } else {
   summary.textContent = "Your cart is empty.";
   form.hidden = true;

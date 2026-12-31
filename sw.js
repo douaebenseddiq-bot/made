@@ -1,14 +1,19 @@
 // Offline mode: use the network first, fall back to the saved copy.
-const CACHE = "made-v7";
+const CACHE = "made-v8";
 const FILES = [
   "./",
   "assets/hero.svg",
   "assets/p001.svg",
+  "assets/p001.webp",
   "assets/p002.svg",
   "assets/p003.svg",
+  "assets/p003.webp",
   "assets/p004.svg",
+  "assets/p004.webp",
   "assets/p005.svg",
+  "assets/p005.webp",
   "assets/p006.svg",
+  "assets/studio.webp",
   "cart.html",
   "catalog.html",
   "checkout.html",

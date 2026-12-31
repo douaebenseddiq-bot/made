@@ -12,8 +12,8 @@ if (orders.some((o) => o.id === newId)) {
 
 document.querySelector("#orders").append(...(orders.length
   ? orders.map((order) => el("section", {},
-      el("h2", {}, order.id),
-      el("p", {}, `${new Date(order.date).toLocaleDateString("en-IE")}, ${formatPrice(order.total)}`),
+      el("h2", {}, order.id), el("strong", {}, order.status ?? "Pending"),
+      el("p", {}, `${new Date(order.date).toLocaleDateString(document.documentElement.lang)}, ${formatPrice(order.total)}`),
       el("ul", {}, ...order.items.map((i) => el("li", {},
-        `${i.quantity} × ${findProduct(i.productId)?.name ?? "Removed product"}, ${formatPrice(i.unitPrice)} each`)))))
+        `${i.quantity} × ${findProduct(i.productId)?.name ?? "Removed product"} ${i.size ?? ""}, ${formatPrice(i.unitPrice)} each`)))))
   : [el("p", {}, "No orders yet.")]));

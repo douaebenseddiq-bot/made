@@ -13,22 +13,22 @@
 </head>
 <body>
   <header class="container nav" id="site-header"></header>
-  <main class="container">
+  <main class="home">
     <section class="hero">
       <div>
-        <p class="eyebrow">Independent studios, small runs</p>
-        <h1>Original work, by the people who <em>make it.</em></h1>
-        <p>Prints and handmade objects you won’t find on a supermarket shelf.</p>
-        <p><a class="button" href="catalog.html">Shop the collection</a> <a class="button button--secondary" id="signup-cta" href="signup.html">Sign up</a></p>
+        <p class="eyebrow" data-copy="kicker"></p>
+        <h1><span data-copy="title"></span> <em data-copy="emphasis"></em></h1>
+        <p data-copy="intro"></p>
+        <a class="button" href="catalog.html?stock=1"><span data-copy="action"></span></a>
       </div>
-      <div class="hero__art" aria-hidden="true">
-        <img src="assets/hero.svg" alt="" width="600" height="400" fetchpriority="high">
-      </div>
+      <img src="assets/studio.webp" alt="" width="1536" height="1024" fetchpriority="high">
     </section>
-    <h2>Featured this week</h2>
-    <div class="product-grid" id="featured"></div>
-    <h2>Meet the makers</h2>
-    <ul id="creators" class="makers"></ul>
+    <div class="container">
+      <div class="section-head"><h2 data-copy="featured"></h2><div id="choices"></div></div>
+      <div class="product-grid" id="featured"></div>
+      <h2 data-copy="makers"></h2>
+      <ul id="creators" class="makers"></ul>
+    </div>
   </main>
 </body>
 </html>

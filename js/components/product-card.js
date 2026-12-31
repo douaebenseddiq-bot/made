@@ -38,7 +38,7 @@ function paintCartButton(button) {
   const product = findProduct(button.dataset.id);
   button.disabled = quantityOf(product.id) >= product.stock;
   button.textContent = product.stock === 0 ? "Sold out"
-    : button.disabled ? "All stock in cart" : "Add to cart";
+    : button.disabled ? "All stock in cart" : product.sizes?.length && !button.dataset.size ? "Choose a size" : "Add to cart";
 }
 
 export function createWishButton(id) {
@@ -49,9 +49,10 @@ export function createWishButton(id) {
   return button;
 }
 
-export function createCartButton(product) {
+export function createCartButton(product, size = "") {
   const button = el("button", { type: "button", className: "button" });
   button.dataset.action = "add";
+  button.dataset.size = size;
   button.dataset.id = product.id;
   paintCartButton(button);
   return button;
@@ -64,7 +65,12 @@ document.addEventListener("click", (event) => {
   const { action, id } = button.dataset;
 
   if (action === "add") {
-    const saved = setQuantity(id, quantityOf(id) + 1);
+    const size = button.dataset.size;
+    if (findProduct(id).sizes?.length && !size) {
+      location.href = `product.html?id=${encodeURIComponent(id)}`;
+      return;
+    }
+    const saved = setQuantity(id, quantityOf(id, size) + 1, size);
     notify(saved ? `${findProduct(id).name} added to cart` : "Your browser blocked saving.");
     renderNav();
     paintCartButton(button);

@@ -12,8 +12,11 @@
 </head>
 <body>
   <header class="container nav" id="site-header"></header>
-  <main class="container">
+  <main class="container account">
+    <section>
     <h1>Log in</h1>
+    <bdi>user@app.com / user123</bdi>
+    <p class="note">Local demo only. Use fictional details. No email is sent.</p>
     <form id="auth" novalidate>
       <label class="field">Email <input name="email" type="email" autocomplete="email" aria-describedby="email-error"></label>
       <p class="error" id="email-error"></p>
@@ -23,7 +26,8 @@
       <p class="error" id="form-error" role="alert"></p>
     </form>
     <p>New here? <a href="signup.html">Create an account</a></p>
-    <p>Do you sell on MADE? <a href="creator-login.html">Creator log in</a></p>
+    <p><a href="creator-login.html">Creator log in</a></p>
+    </section>
   </main>
 </body>
 </html>

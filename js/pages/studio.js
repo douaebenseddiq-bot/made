@@ -18,6 +18,7 @@ const MARKUP = String.raw`
       <label class="field">Price in euros <input name="price" type="number" min="0.01" step="0.01" required></label>
       <label class="field">Stock <input name="stock" type="number" min="0" step="1" required></label>
       <label class="field">Category <select name="categoryId"></select></label>
+      <label class="field">Sizes (comma separated) <input name="sizes"></label>
       <label class="field">Artwork <select name="image"></select></label>
       <p><button class="button">Save product</button> <button type="reset" class="button button--secondary">Cancel</button></p>
     </form>`;
@@ -74,6 +75,7 @@ class Studio {
     const fields = this.form.elements;
     for (const name of ["id", "name", "description", "stock", "categoryId"]) fields[name].value = product[name];
     fields.price.value = product.price / 100;
+    fields.sizes.value = product.sizes?.join(", ") ?? "";
     fields.image.value = product.images[0];
     this.view.querySelector("#form-title").textContent = `Edit ${product.name}`;
     fields.name.focus();
@@ -90,6 +92,7 @@ class Studio {
       description: data.description.trim(),
       price: Math.round(Number(data.price) * 100),
       stock: Number(data.stock),
+      sizes: [...new Set(data.sizes.split(",").map(s => s.trim()).filter(Boolean))],
       categoryId: data.categoryId,
       images: old?.images[0] === data.image ? old.images : [data.image],
     };
@@ -111,8 +114,8 @@ class Studio {
 
   start() {
     this.fillCategories();
-    this.form.elements.image.append(...[1, 2, 3, 4, 5, 6].map((n) =>
-      el("option", { value: `assets/p00${n}.svg` }, `Artwork ${n}`)));
+    this.form.elements.image.append(...[...new Set([...products.map(p => p.images[0]), ...[1,2,3,4,5,6].map(n => `assets/p00${n}.svg`)])]
+      .map((value, i) => el("option", { value }, `Artwork ${i+1}`)));
     this.form.addEventListener("submit", (event) => {
       event.preventDefault();
       this.save();

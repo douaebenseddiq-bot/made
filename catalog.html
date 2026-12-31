@@ -15,7 +15,7 @@
   <header class="container nav" id="site-header"></header>
   <main class="container">
     <h1>Catalog</h1>
-    <div class="filters">
+    <div class="catalog-layout"><aside class="filters">
       <label class="field">Search (press /) <input type="search" id="search"></label>
       <label class="field">Category <select id="category"><option value="">All</option></select></label>
       <label class="field">Sort <select id="sort">
@@ -24,12 +24,11 @@
         <option value="high">Price: high to low</option>
         <option value="name">Name</option>
       </select></label>
-    </div>
-    <p><label><input type="checkbox" id="stock"> In stock only</label>
-      <button type="button" class="button button--secondary" id="clear">Clear filters</button></p>
+    <label><input type="checkbox" id="stock"> In stock only</label>
+      <button type="button" class="button button--secondary" id="clear">Clear filters</button></aside><section>
     <p id="count" role="status"></p>
     <div class="product-grid" id="catalog"></div>
-    <nav id="pager" aria-label="Pagination"></nav>
+    <nav id="pager" aria-label="Pagination"></nav></section></div>
   </main>
 </body>
 </html>

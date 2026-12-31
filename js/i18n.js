@@ -1,6 +1,24 @@
 // Interface translation. English text in the page is the key; product content is left as written.
 import { site } from "./config.js";
 const WORDS = `
+Sizes (comma separated)|Tailles (séparées par des virgules)|المقاسات (افصل بينها بفاصلة إنجليزية)
+Prints inspired by the coast.|Affiches inspirées du littoral.|مطبوعات مستوحاة من الساحل.
+Small objects, shaped by hand.|Petits objets façonnés à la main.|قطع صغيرة مصنوعة يدوياً.
+A print of layered waves.|Une affiche aux vagues superposées.|مطبوعة لأمواج متراكبة.
+An illustrated harbour poster.|Une affiche illustrée du port.|ملصق مصوّر للميناء.
+A small ceramic dish.|Une petite coupelle en céramique.|صحن خزفي صغير.
+A geometric sunrise print.|Un lever de soleil géométrique.|مطبوعة هندسية لشروق الشمس.
+A hand-thrown ceramic cup.|Une tasse en céramique tournée à la main.|كوب خزفي مشكّل باليد.
+An illustrated wall calendar.|Un calendrier mural illustré.|تقويم جداري مصوّر.
+Local demo only. Use fictional details. No email is sent.|Démo locale. Utilisez des données fictives. Aucun e-mail ne sera envoyé.|تجربة محلية. استخدم بيانات وهمية. لن تُرسل أي رسالة.
+Chart type|Type de graphique|نوع الرسم
+Pie|Circulaire|دائري
+Donut|Anneau|حلقي
+Bar|Barres|أعمدة
+Line|Courbe|خطي
+Area|Aires|مساحي
+Overview|Vue d’ensemble|نظرة عامة
+
 Demo marketplace · DH prices are estimates.|Boutique démo · Prix en DH indicatifs.|متجر تجريبي · الأسعار بالدرهم تقريبية.
 About|À propos|من نحن
 FAQ|FAQ|أسئلة شائعة

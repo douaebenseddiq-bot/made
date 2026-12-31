@@ -39,11 +39,13 @@ export function mount(root) {
   };
   const [periodField, period] = select("Period", [["0", "All time"], ["7", "Last 7 days"], ["30", "Last 30 days"], ["90", "Last 90 days"]]);
   const [categoryField, category] = select("Category", [["", "All"]]);
+  const [chartField, chartType] = select("Chart type", [["all","Overview"], ["0","Line"], ["1","Bar"], ["2","Donut"], ["3","Pie"], ["4","Area"]]);
+  chartType.id = "chart-type";
   const exportButton = el("button", { type: "button", className: "button button--secondary" }, "Export CSV");
   const stats = el("ul", { className: "makers" });
   const grid = el("div", { className: "chart-grid" });
   root.append(el("h1", {}, "Dashboard"),
-    el("div", { className: "filters" }, periodField, categoryField, exportButton), stats, grid);
+    el("div", { className: "filters" }, periodField, categoryField, chartField, exportButton), stats, grid);
 
   const current = () => sales(Number(period.value), category.value);
 
@@ -71,10 +73,10 @@ export function mount(root) {
     const inCategory = products.filter((p) => !category.value || p.categoryId === category.value);
     const cards = [["Revenue", formatPrice(list.reduce((n, s) => n + s.total, 0)), "manage.html?entity=orders"],
       ["Products", inCategory.length, "studio.html"], ["Categories", categories.length, "manage.html?entity=categories"],
-      ["Creators", creators.length, "manage.html?entity=creators"], ["Orders", allOrders().length, "manage.html?entity=orders"],
+      ["Creators", creators.length, "manage.html?entity=creators"], ["Orders", new Set(list.map(s => s.id)).size, "manage.html?entity=orders"],
       ["Users", auth.users().length, "manage.html?entity=users"]];
     stats.replaceChildren(...cards.map(([label, count, href]) =>
-      el("li", {}, el("a", { href }, String(count)), el("p", {}, label))));
+      el("li", {}, el("strong", {}, String(count)), el("p", {}, label))));
 
     const has = list.length > 0, series = daily(list, days);
     const units = group(list, (s) => s.product?.name ?? t("Removed product"), (s) => s.quantity).slice(0, 5);
@@ -92,7 +94,7 @@ export function mount(root) {
     const chosenName = categories.find((c) => c.id === category.value)?.name;
     grid.replaceChildren(
       chartCard("Revenue over time", has && line(series.map((d) => [d.date, d.revenue,
-        `${d.date}: ${formatPrice(d.revenue)}, ${t("Units")}: ${d.units}`]), formatPrice, t("Date")), ["1", "Revenue"]),
+        `${d.date}: ${formatPrice(d.revenue)}, ${t("Units")}: ${d.units}`]), v => `${Number((v / 100).toFixed(2))} €`, t("Date")), ["1", "Revenue"]),
       chartCard("Units sold by product", has && columns(units.map(([name, n]) => [name, n, `${name}: ${n}`]),
         (v) => (Number.isInteger(v) ? String(v) : ""), t("Product")), ["1", "Units"]),
       chartCard("Orders by status", orders.length && doughnut(statuses)),
@@ -100,7 +102,15 @@ export function mount(root) {
         "Current catalog. The period does not apply."),
       chartCard("Order volume over time", has && area(series.map((d) => [d.date, d.orders, `${d.date}: ${d.orders}`]),
         (v) => (Number.isInteger(v) ? String(v) : ""), t("Date")), ["2", "Orders"]));
+    const charts = [...grid.children];
+    if (chartType.value !== "all") grid.replaceChildren(charts[Number(chartType.value)]);
+    else {
+      grid.replaceChildren(charts[0], charts[3]);
+      if (has) grid.append(charts[1], charts[4]);
+      if (orders.length) grid.append(charts[2]);
+    }
   }
+  chartType.addEventListener("change", render);
   period.addEventListener("change", render);
   category.addEventListener("change", render);
   exportButton.addEventListener("click", () => downloadCSV("sales", [["Date", "Client", "Product", "Creator", "Quantity", "Total"].map(t),

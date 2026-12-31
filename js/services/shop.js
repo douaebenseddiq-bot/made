@@ -28,25 +28,38 @@ function write(key, value) {
 
 export const findProduct = (id) => products.find((p) => p.id === id);
 
-// Stored data can be stale or edited, so validate it on every read.
-export const getCart = () =>
-  read("made.cart").filter((item) => {
-    const product = findProduct(item?.productId);
-    return product && Number.isInteger(item.quantity) &&
-      item.quantity > 0 && item.quantity <= product.stock;
-  });
+// Stock is shared across sizes. Normalize old, unsized carts as the first variant.
+export function getCart() {
+  const cart = [];
+  for (const item of read("made.cart")) {
+    const p = findProduct(item?.productId);
+    if (!p || !Number.isInteger(item.quantity) || item.quantity <= 0) continue;
+    const size = p.sizes?.includes(item.size) ? item.size : p.sizes?.[0] ?? "";
+    const used = cart.filter(i => i.productId === p.id).reduce((n,i) => n + i.quantity, 0);
+    const quantity = Math.min(p.stock - used, item.quantity);
+    if (quantity <= 0) continue;
+    const line = cart.find(i => i.productId === p.id && i.size === size);
+    if (line) line.quantity += quantity;
+    else cart.push({ productId: p.id, size, quantity });
+  }
+  return cart;
+}
 
-export function setQuantity(productId, quantity) {
+export const quantityOf = (id, size) => getCart()
+  .filter(i => i.productId === id && (size === undefined || size === i.size))
+  .reduce((n,i) => n + i.quantity, 0);
+
+export function setQuantity(productId, quantity, size = "") {
   const product = findProduct(productId);
-  if (!product) return false;
-  const safe = Math.max(0, Math.min(Math.trunc(quantity) || 0, product.stock));
-  const cart = getCart().filter((item) => item.productId !== productId);
-  if (safe > 0) cart.push({ productId, quantity: safe });
-  cart.sort((a, b) => a.productId.localeCompare(b.productId));
+  if (!product || !Number.isFinite(quantity)) return false;
+  const cart = getCart().filter(i => i.productId !== productId || i.size !== size);
+  const available = product.stock - quantityOf(productId) + quantityOf(productId, size);
+  const safe = Math.min(Math.trunc(quantity), available);
+  if (safe > 0) cart.push({ productId, size, quantity: safe });
+  cart.sort((a,b) => a.productId.localeCompare(b.productId) || a.size.localeCompare(b.size));
   return write("made.cart", cart);
 }
 
-export const quantityOf = (id) => getCart().find((i) => i.productId === id)?.quantity ?? 0;
 export const cartCount = () => getCart().reduce((sum, i) => sum + i.quantity, 0);
 export const cartTotal = () =>
   getCart().reduce((sum, i) => sum + findProduct(i.productId).price * i.quantity, 0);
@@ -79,7 +92,8 @@ export function mergeGuestData() {
     }
   };
   for (const item of guest("made.cart")) {
-    setQuantity(item?.productId, quantityOf(item?.productId) + item?.quantity);
+    const size = item?.size ?? findProduct(item?.productId)?.sizes?.[0] ?? "";
+    if (item?.quantity > 0) setQuantity(item.productId, quantityOf(item.productId, size) + item.quantity, size);
   }
   write("made.wishlist", [...new Set([...getWishlist(), ...guest("made.wishlist").filter(findProduct)])]);
   write("made.orders", [...guest("made.orders"), ...getOrders()]);
