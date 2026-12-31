@@ -1,3 +1,4 @@
+import { site } from "./config.js";
 // Dashboard and the five CRUD sections share one page shell. Each section's code is
 // imported on first visit; its DOM is kept, so search, sort, page and drafts survive.
 import { renderNav } from "./components/nav.js";
@@ -26,7 +27,7 @@ async function show() {
   if (wanted !== key) return; // a newer click won
   if (!view.title) return location.replace("dashboard.html");
   main.replaceChildren(view.node);
-  document.title = `${t(view.title)} | MADE`;
+  document.title = `${t(view.title)} | ${site.brand}`;
   renderNav();
   markSidebar();
 }

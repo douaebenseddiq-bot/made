@@ -1,5 +1,20 @@
 // Interface translation. English text in the page is the key; product content is left as written.
+import { site } from "./config.js";
 const WORDS = `
+Demo marketplace · DH prices are estimates.|Boutique démo · Prix en DH indicatifs.|متجر تجريبي · الأسعار بالدرهم تقريبية.
+About|À propos|من نحن
+FAQ|FAQ|أسئلة شائعة
+Contact|Contact|تواصل معنا
+The art of living,|L’art de vivre,|فن العيش،
+handmade.|fait main.|بصنع اليد.
+Discover original prints and handmade ceramics from independent artists.|Découvrez les affiches originales et les céramiques façonnées à la main par des artistes indépendants.|اكتشف مطبوعات أصلية وخزفيات يصنعها فنانون مستقلون يدوياً.
+Our selection|Notre sélection|مختاراتنا
+Choose a size|Choisir une taille|اختر المقاس
+Size|Taille|المقاس
+Related pieces|Dans le même esprit|قطع مشابهة
+Details|Détails|التفاصيل
+View|Vue|عرض
+
 Main|Navigation principale|القائمة الرئيسية
 Pagination|Pagination|الصفحات
 Management|Gestion|الإدارة
@@ -84,6 +99,8 @@ Objects|Objets|قطع
 Add to cart|Ajouter au panier|أضف إلى السلة
 Sold out|Épuisé|نفد
 All stock in cart|Tout le stock est au panier|كل المخزون في السلة
+Save to wishlist|Ajouter aux favoris|أضف إلى المفضلة
+Remove from wishlist|Retirer des favoris|إزالة من المفضلة
 ♡ Save|♡ Enregistrer|♡ حفظ
 ♥ Saved|♥ Enregistré|♥ محفوظ
 Saved to wishlist|Ajouté aux favoris|أضيف إلى المفضلة
@@ -220,9 +237,9 @@ function translate(node) {
   }
 }
 
+document.title = document.title === "MADE" ? site.brand : t(document.title.split(" | ")[0]) + " | " + site.brand;
 if (column) {
   translate(document.body);
-  document.title = t(document.title.replace(" | MADE", "")) + (document.title.includes(" | ") ? " | MADE" : "");
   new MutationObserver((changes) => {
     for (const change of changes) {
       if (change.type === "characterData") translate(change.target);

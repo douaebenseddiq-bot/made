@@ -1,10 +1,11 @@
 import { el, debounce } from "./dom.js";
+import { field } from "./ui.js";
 import { t } from "../i18n.js";
 
 const button = (text, onclick, props = {}) =>
   el("button", { type: "button", className: "button button--secondary", onclick, ...props }, text);
 const select = (label, options, onchange) =>
-  el("label", { className: "field" }, label,
+  field(label,
     el("select", { onchange }, ...options.map(([value, text]) => el("option", { value }, text))));
 
 export function downloadCSV(name, rows) {

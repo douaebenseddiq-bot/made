@@ -1,9 +1,7 @@
 import { el } from "./dom.js";
 
-const LINKS = [["dashboard.html", "Dashboard"], ["studio.html", "Products"],
-  ["manage.html?entity=categories", "Categories"], ["manage.html?entity=creators", "Creators"],
-  ["manage.html?entity=orders", "Orders"], ["manage.html?entity=users", "Users"]];
-
+import { site } from "../config.js";
+const LINKS = site.workspace;
 export function markSidebar() {
   const here = location.pathname.split("/").pop() + location.search;
   for (const link of document.querySelectorAll(".sidebar a")) {

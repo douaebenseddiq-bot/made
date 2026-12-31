@@ -1,3 +1,4 @@
+import { site } from "../config.js";
 import { renderNav } from "../components/nav.js";
 import { findProduct } from "../services/shop.js";
 import { el } from "../components/dom.js";
@@ -13,7 +14,7 @@ const setText = (selector, text) => {
 };
 
 if (product) {
-  document.title = `${product.name} | MADE`;
+  document.title = `${product.name} | ${site.brand}`;
   setText("#name", product.name);
   document.querySelector("#creator").append("By ",
     el("a", { href: `creator.html?id=${product.creatorId}` }, creatorName(product.creatorId)));

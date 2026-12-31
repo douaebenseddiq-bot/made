@@ -1,3 +1,4 @@
+import { state } from "../components/ui.js";
 // Fictional demo data lives in data/products.json. Prices are in euro cents.
 // Creators' changes are kept in this browser and replace the demo list.
 function saved(key) {
@@ -10,9 +11,7 @@ function saved(key) {
 }
 
 async function loadData() {
-  const message = document.createElement("p");
-  message.setAttribute("role", "status");
-  message.textContent = "Loading...";
+  const message = state("Loading...");
   // Only show the message if loading is slow, so it never flashes.
   const slow = setTimeout(() => document.querySelector("main")?.prepend(message), 400);
 
@@ -31,7 +30,7 @@ async function loadData() {
     console.error(error);
     clearTimeout(slow);
     document.querySelector("main")?.prepend(message);
-    message.textContent = "Products could not be loaded. Please reload the page.";
+    message.replaceWith(state("Products could not be loaded. Please reload the page.", true));
     return { categories: [], creators: [], products: [] };
   }
 }

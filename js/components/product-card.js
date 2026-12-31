@@ -4,8 +4,13 @@ import { renderNav } from "./nav.js";
 import { el } from "./dom.js";
 import { notify } from "./feedback.js";
 
-export const formatPrice = (cents) =>
-  new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(cents / 100);
+import { site } from "../config.js";
+import { icon } from "./ui.js";
+import { t, lang } from "../i18n.js";
+
+const amount = new Intl.NumberFormat(lang, { maximumFractionDigits: 2 });
+export const formatPrice = cents =>
+  `${amount.format(cents / 100)} € · ≈ ${amount.format(Math.round(cents * site.dhPerEuro) / 100)} DH`;
 
 export const creatorName = (id) =>
   creators.find((creator) => creator.id === id)?.name ?? "Unknown creator";
@@ -14,25 +19,18 @@ export function createProductCard(product) {
   const card = document.createElement("article");
   card.className = "product-card";
 
-  const art = el("a", { href: `product.html?id=${product.id}`, tabIndex: -1, ariaHidden: "true" },
-    el("img", { className: "product-card__art", src: product.images[0] ?? "", alt: "", loading: "lazy", decoding: "async", width: 400, height: 500 }));
-
-  const title = document.createElement("h3");
-  const link = document.createElement("a");
-  link.href = `product.html?id=${encodeURIComponent(product.id)}`;
-  link.textContent = product.name;
-  title.append(link);
-
-  const details = document.createElement("p");
-  details.textContent = `${creatorName(product.creatorId)}, ${formatPrice(product.price)}`;
-
-  card.append(art, title, details, createCartButton(product), " ", createWishButton(product.id));
+  const link = el("a", { href: `product.html?id=${encodeURIComponent(product.id)}` },
+    el("img", { className: "product-card__art", src: product.images[0], alt: "", loading: "lazy", width: 620, height: 620 }),
+    el("h3", {}, product.name));
+  card.append(link, createWishButton(product.id), el("p", {}, creatorName(product.creatorId)),
+    el("bdi", {}, formatPrice(product.price)), createCartButton(product));
   return card;
 }
 
 function paintWishButton(button) {
   const saved = getWishlist().includes(button.dataset.id);
-  button.textContent = saved ? "♥ Saved" : "♡ Save";
+  button.innerHTML = icon("wish");
+  button.ariaLabel = t(saved ? "Remove from wishlist" : "Save to wishlist");
   button.setAttribute("aria-pressed", saved);
 }
 

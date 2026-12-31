@@ -1,6 +1,8 @@
 import { cartCount } from "../services/shop.js";
 import { auth } from "../services/auth.js";
-import "../i18n.js";
+import { site } from "../config.js";
+import { link, icon } from "./ui.js";
+import { t } from "../i18n.js";
 
 class Header {
   constructor(root) {
@@ -12,31 +14,28 @@ class Header {
     const user = auth.currentUser();
     const selling = auth.can("products:manage");
     document.documentElement.dataset.mode = selling ? "selling" : "buying";
+    const workspace = /\/(studio|dashboard|manage)\.html$/.test(location.pathname);
     this.root.innerHTML = `
-      <a href="profile.html" aria-label="My profile">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg>
-      </a>
-      <a href="index.html"><strong>MADE</strong></a>
-      <button type="button" class="icon-button menu-button" data-nav="menu" aria-expanded="${open}" aria-controls="menu">Menu</button>
+      <a class="brand" href="index.html" data-no-translate></a>
+      <button class="icon-button menu-button" data-nav="menu" aria-label="Menu" aria-expanded="${open}" aria-controls="menu">${icon("menu")}</button>
       <nav id="menu" aria-label="Main" class="${open ? "is-open" : ""}">
-        <a href="catalog.html">Catalog</a>
-        ${auth.can("data:manage") ? '<a href="dashboard.html">Dashboard</a>' : ""}
-        ${selling ? '<a href="studio.html">My studio</a>'
-          : `<a href="cart.html">Cart (${cartCount()})</a>${user ? '<a href="orders.html">Orders</a>' : ""}`}
-        ${user?.role === "creator" ? `<button type="button" class="button button--secondary" data-nav="mode">Switch to ${selling ? "buying" : "selling"}</button>` : ""}
-        ${user ? '<button type="button" class="icon-button" data-nav="logout">Log out</button>' : '<a href="login.html">Log in</a>'}
-        <select data-nav="lang" class="language" aria-label="Language" data-no-translate>
-          ${[["fr", "FR"], ["ar", "AR"], ["en", "EN"]].map(([code, label]) =>
-            `<option value="${code}" ${code === document.documentElement.lang ? "selected" : ""}>${label}</option>`).join("")}
+        ${selling && !workspace ? '<a href="dashboard.html">Dashboard</a>' : ""}
+        ${user && !selling ? '<a href="orders.html">Orders</a>' : ""}
+        ${user?.role === "creator" ? `<button data-nav="mode">Switch to ${selling ? "buying" : "selling"}</button>` : ""}
+        ${user ? '<button data-nav="logout">Log out</button>' : ""}
+      </nav>
+      <div class="tools">
+        <select data-nav="lang" class="language" aria-label="Language">
+          ${["fr","ar","en"].map(code => `<option value="${code}" ${code === document.documentElement.lang ? "selected" : ""}>${code.toUpperCase()}</option>`).join("")}
         </select>
-        <button type="button" class="icon-button" data-nav="theme" aria-label="Dark mode" aria-pressed="${document.documentElement.dataset.theme === "dark"}">◐</button>
-      </nav>`;
-    if (user) {
-      // textContent: a user's name is never parsed as HTML or translated.
-      const name = Object.assign(document.createElement("span"), { className: "user-name", textContent: user.name });
-      name.setAttribute("data-no-translate", "");
-      this.root.querySelector('a[href="profile.html"]').append(name);
-    }
+        <button class="icon-button" data-nav="theme" aria-label="Dark mode" aria-pressed="${document.documentElement.dataset.theme === "dark"}">${icon("theme")}</button>
+        ${selling ? "" : `<a href="wishlist.html" aria-label="Wishlist">${icon("wish")}</a>
+          <a href="cart.html" aria-label="Cart (${cartCount()})">${icon("bag")}<small>${cartCount()}</small></a>`}
+        <a href="${user ? "profile" : "login"}.html" aria-label="${user ? "My profile" : "Log in"}">${icon("profile")}</a>
+      </div>`;
+    this.root.querySelector(".brand").textContent = site.brand;
+    this.root.querySelector("nav").prepend(...site.menu.map(link));
+    if (user) this.root.querySelector(".tools a:last-child").title = user.name;
     const page = location.pathname.split("/").pop() || "index.html";
     this.root.querySelector(`a[href="${page}"]`)?.setAttribute("aria-current", "page");
   }
@@ -91,8 +90,12 @@ class Header {
     const main = document.querySelector("main");
     main.id = "main";
     document.body.insertAdjacentHTML("afterbegin", '<a class="skip" href="#main">Skip to content</a>');
-    document.body.insertAdjacentHTML("beforeend",
-      `<footer class="footer"><p>A student demo marketplace. Products, creators and checkout are fictional.</p></footer>`);
+    const footer = document.createElement("footer");
+    footer.className = "footer";
+    footer.append(...[...site.footer, ...site.socials].map(link));
+    if (site.email) footer.append(link([`mailto:${site.email}`, site.email]));
+    footer.append(Object.assign(document.createElement("p"), { textContent: "Demo marketplace · DH prices are estimates." }));
+    document.body.append(footer);
     const notice = Object.assign(document.createElement("p"),
       { className: "offline", textContent: "You are offline. Saved pages still work." });
     notice.setAttribute("role", "status");
