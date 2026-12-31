@@ -11,7 +11,7 @@ const sort = document.querySelector("#sort");
 const stock = document.querySelector("#stock");
 
 const PER_PAGE = 4;
-let page = Number(new URLSearchParams(location.search).get("page")) || 1;
+let page = Math.trunc(Number(new URLSearchParams(location.search).get("page"))) || 1;
 const sorters = {
   low: (a, b) => a.price - b.price,
   high: (a, b) => b.price - a.price,
@@ -29,7 +29,7 @@ function render() {
   document.querySelector("#catalog").replaceChildren(...result.slice((page = Math.max(1, Math.min(page, Math.ceil(result.length / PER_PAGE)))) * PER_PAGE - PER_PAGE, page * PER_PAGE).map(createProductCard));
   renderPager(document.querySelector("#pager"), page, Math.ceil(result.length / PER_PAGE), (next) => { page = next; render(); });
   document.querySelector("#count").textContent =
-    result.length ? `${result.length} shown` : "No results. Try another search or category.";
+    result.length ? `${result.length} results` : "No results. Try another search or category.";
 
   // Keep filters in the address, so reload, Back and shared links restore them.
   const params = new URLSearchParams();

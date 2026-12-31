@@ -1,5 +1,8 @@
 // Interface translation. English text in the page is the key; product content is left as written.
 const WORDS = `
+Main|Navigation principale|القائمة الرئيسية
+Pagination|Pagination|الصفحات
+Management|Gestion|الإدارة
 Orders by status|Commandes par statut|الطلبات حسب الحالة
 Products by category|Produits par catégorie|المنتجات حسب الفئة
 Order volume over time|Volume des commandes|حجم الطلبات عبر الزمن
@@ -209,7 +212,7 @@ function translate(node) {
     const next = t(node.nodeValue);
     if (next !== node.nodeValue) node.nodeValue = next;
   } else if (node.nodeType === Node.ELEMENT_NODE && !node.matches("script, textarea, [data-no-translate]")) {
-    for (const name of ["aria-label", "placeholder", "title"]) {
+    for (const name of ["alt", "aria-label", "placeholder", "title"]) {
       const value = node.getAttribute(name);
       if (value && t(value) !== value) node.setAttribute(name, t(value));
     }

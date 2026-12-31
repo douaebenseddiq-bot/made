@@ -21,7 +21,7 @@ async function show() {
   if (!views.has(key)) {
     const node = el("div");
     views.set(key, import(`./pages/${page}.js`).then((m) => ({ node, ...m.mount(node, entityOf(url)) })));
-  } else (await views.get(key)).refresh();
+  } else (await views.get(key)).refresh?.();
   const view = await views.get(key);
   if (wanted !== key) return; // a newer click won
   if (!view.title) return location.replace("dashboard.html");

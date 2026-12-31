@@ -7,7 +7,7 @@ import { notify } from "../components/feedback.js";
 import { auth } from "../services/auth.js";
 
 // Static markup only: no user data goes through innerHTML.
-const MARKUP = `
+const MARKUP = String.raw`
     <h1>My studio</h1>
     <div id="mine"></div>
     <h2 id="form-title">Add a product</h2>
@@ -91,7 +91,7 @@ class Studio {
       price: Math.round(Number(data.price) * 100),
       stock: Number(data.stock),
       categoryId: data.categoryId,
-      images: [data.image],
+      images: old?.images[0] === data.image ? old.images : [data.image],
     };
     const list = old ? this.#list.map((p) => (p.id === old.id ? product : p)) : [...this.#list, product];
     this.persist(list, `${product.name} saved`);

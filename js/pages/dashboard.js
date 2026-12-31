@@ -9,7 +9,7 @@ import { t } from "../i18n.js";
 
 // Cancelled orders are not sales. One entry per order line.
 function sales(days, categoryId) {
-  const since = days ? new Date().setHours(0, 0, 0, 0) - (days - 1) * 864e5 : 0;
+  const since = days ? new Date().setUTCHours(0, 0, 0, 0) - (days - 1) * 864e5 : 0;
   return allOrders()
     .filter(({ order }) => order.status !== "Cancelled" && new Date(order.date) >= since)
     .flatMap(({ order, key }) => order.items.map((i) => ({

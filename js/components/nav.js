@@ -22,7 +22,7 @@ class Header {
         <a href="catalog.html">Catalog</a>
         ${auth.can("data:manage") ? '<a href="dashboard.html">Dashboard</a>' : ""}
         ${selling ? '<a href="studio.html">My studio</a>'
-          : `<a href="cart.html">Cart (${cartCount()})</a><a href="orders.html">Orders</a>`}
+          : `<a href="cart.html">Cart (${cartCount()})</a>${user ? '<a href="orders.html">Orders</a>' : ""}`}
         ${user?.role === "creator" ? `<button type="button" class="button button--secondary" data-nav="mode">Switch to ${selling ? "buying" : "selling"}</button>` : ""}
         ${user ? '<button type="button" class="icon-button" data-nav="logout">Log out</button>' : '<a href="login.html">Log in</a>'}
         <select data-nav="lang" class="language" aria-label="Language" data-no-translate>

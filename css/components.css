@@ -30,14 +30,14 @@ a.button { color: var(--on-blue); }
 .hero h1 { margin-block: var(--space-3); }
 .hero em { color: var(--blue); }
 .eyebrow { margin: 0; font-weight: 600; color: var(--blue); }
-.hero__art img { width: 100%; aspect-ratio: 3 / 2; border-radius: var(--radius); }
+.hero__art img { height: auto; width: 100%; aspect-ratio: 3 / 2; border-radius: var(--radius); }
 .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--space-5) var(--space-4); }
 .product-card { display: flex; flex-wrap: wrap; align-content: start; gap: var(--space-2); border: 1px solid var(--line); }
 .product-card > a, .product-card h3, .product-card p { width: 100%; margin: 0; }
 .product-card h3 a { color: var(--ink); text-decoration: none; }
 .product-card p { color: var(--muted); }
 .product-card .button { flex: 1; padding-inline: var(--space-2); }
-.product-card__art { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--line); border-radius: 4px; transition: filter .2s; }
+.product-card__art { height: auto; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--line); border-radius: 4px; transition: filter .2s; }
 .product-card a:hover .product-card__art { filter: brightness(1.05); }
 .product-hero { width: min(100%, 26rem); border-radius: var(--radius); }
 .filters, .row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); }

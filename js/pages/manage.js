@@ -138,6 +138,7 @@ class CrudPage {
         ? el("select", {}, ...options.map(([value, text]) => el("option", { value }, text)))
         : el("input", { type });
       Object.assign(input, { name, required });
+      if (type === "text") input.pattern = ".*\\S.*";
       if (type === "number") Object.assign(input, { min: "1", step: "1" });
       if (type === "password") input.minLength = 8;
       if (values[name] !== undefined) input.value = values[name];
