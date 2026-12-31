@@ -82,6 +82,7 @@ export function createTable({ name, columns, rows, filters, actions }) {
     body.replaceChildren(...all.slice((page - 1) * size, page * size).map((item) => {
       const tr = el("tr", {}, ...columns.map((c) => {
         const td = el("td", {}, show(c, item));
+        if (td.textContent.includes(" DH")) td.dir = "ltr";
         if (c.person) td.setAttribute("data-no-translate", "");
         return td;
       }));

@@ -13,13 +13,14 @@ function saved(key) {
 async function loadData() {
   const message = state("Loading...");
   // Only show the message if loading is slow, so it never flashes.
-  const slow = setTimeout(() => document.querySelector("main")?.prepend(message), 400);
+  const slow = setTimeout(() => document.body.prepend(message), 400);
 
   try {
     const response = await fetch("data/products.json");
     // fetch only rejects on network errors, so check for 404 and friends too.
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
+    if (![data.products,data.categories,data.creators].every(Array.isArray)) throw new Error("Invalid catalog");
     clearTimeout(slow);
     message.remove();
     data.products = saved("made.catalog") ?? data.products;
@@ -29,7 +30,7 @@ async function loadData() {
   } catch (error) {
     console.error(error);
     clearTimeout(slow);
-    document.querySelector("main")?.prepend(message);
+    document.body.prepend(message);
     message.replaceWith(state("Products could not be loaded. Please reload the page.", true));
     return { categories: [], creators: [], products: [] };
   }

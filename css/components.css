@@ -47,7 +47,7 @@ output:not(:empty) { display:block; padding:var(--space-3); background:var(--was
 
 /* Storefront */
 .hero { display:grid; grid-template-columns:47% 53%; background:var(--wash) }
-.hero>div { padding-block:var(--section); padding-inline:calc(var(--gutter) * 2.128) var(--gap); align-self:center }
+.hero>div { padding-block:var(--section); padding-inline:max(5.6vw,calc(106.38% - 42rem)) var(--gap); align-self:center }
 .hero>img { width:100%; height:100%; min-height:0; aspect-ratio:1.5 }
 .eyebrow { display:flex; align-items:center; gap:var(--space-2); color:var(--accent); text-transform:uppercase; font-weight:700; font-size:clamp(.68rem,.9vw,.85rem); letter-spacing:.13em; margin:0 }
 .eyebrow::before { content:"✳"; font-size:1.65rem; line-height:1 }
@@ -78,7 +78,7 @@ output:not(:empty) { display:block; padding:var(--space-3); background:var(--was
 [data-action=wish][aria-pressed=true] svg { fill:var(--rust); stroke:var(--rust) }
 .catalog-layout,.detail { display:grid; grid-template-columns:14rem minmax(0,1fr); gap:var(--space-5); align-items:start }
 .catalog-layout .filters { display:grid; border-block:1px solid var(--line); padding-block:var(--space-4); gap:var(--space-4) }
-#catalog { grid-template-columns:repeat(3,minmax(0,1fr)) }
+#catalog { grid-template-columns:repeat(4,minmax(0,1fr)) }
 #count { margin-top:0; min-height:1.6em }
 #catalog:empty,#featured:empty,#works:empty { min-height:20rem }
 .detail { grid-template-columns:1.1fr 1fr; gap:var(--section) }
@@ -177,4 +177,13 @@ th button { font-weight:bold }
   .tools svg,.menu-button svg { width:19px }
   .icon-button,.tools a { min-width:1.95rem }
   .language { font-size:.8rem }
+}
+
+.pending main { visibility:hidden }
+body>.state,body>.error { position:fixed; z-index:11; inset-inline:0; top:var(--nav-height); padding:var(--space-3); text-align:center; background:var(--surface); margin:0 }
+#creators img,main>img:has(+ #name) { float:inline-start; margin-inline-end:var(--gap); border-radius:50%; aspect-ratio:1 }
+#bio { min-height:5rem }
+#works { clear:both }
+@media(max-width:30rem) {
+  #creators img,main>img:has(+ #name) { width:5rem }
 }

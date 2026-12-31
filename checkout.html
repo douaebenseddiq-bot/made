@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" href="assets/p004.svg">
   <script src="js/theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Checkout | MADE</title>
@@ -16,7 +17,7 @@
     <h1>Checkout</h1>
     <p><strong>Simulation:</strong> no payment is taken and nothing is sent.</p>
     <p id="summary" role="status"></p>
-    <form id="checkout">
+    <form method="post" id="checkout">
       <label class="field">Name <input name="name" autocomplete="name" required pattern=".*\S.*"></label>
       <label class="field">Email <input name="email" type="email" autocomplete="email" required></label>
       <p><button class="button">Place simulated order</button></p>

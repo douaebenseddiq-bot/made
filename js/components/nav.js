@@ -34,6 +34,9 @@ class Header {
         <a href="${user ? "profile" : "login"}.html" aria-label="${user ? "My profile" : "Log in"}">${icon("profile")}</a>
       </div>`;
     this.root.querySelector(".brand").textContent = site.brand;
+    if (/\/(signup|creator-login)\.html$/.test(location.pathname) && !user) {
+      document.querySelector("main a[href='login.html']")?.parentElement.remove();
+    }
     this.root.querySelector("nav").dir = document.documentElement.dir;
     this.root.querySelector("nav").prepend(...site.menu.map(link));
     if (user) this.root.querySelector(".tools a:last-child").title = user.name;
@@ -50,7 +53,10 @@ class Header {
   listen() {
     this.root.addEventListener("click", (event) => {
       const button = event.target.closest("button[data-nav]");
-      if (!button) return;
+      if (!button) {
+        if (event.target.closest("a")) this.setMenu(false);
+        return;
+      }
       const action = button.dataset.nav;
       if (action === "menu") this.setMenu(button.getAttribute("aria-expanded") !== "true");
       if (action === "mode") {
@@ -127,4 +133,5 @@ export function renderNav() {
   header.render();
   header.listen();
   header.setUpPage();
+  document.documentElement.classList.remove("pending");
 }

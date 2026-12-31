@@ -1,20 +1,7 @@
-# MADE: design system (proposed)
+# MADE design system
 
-Idea: a print studio wall. Quiet paper, strong ink, so the artwork leads.
+Open [the live reference](../design-system.html) over HTTP to preview the navigation, controls, product card, table and feedback states. Its card uses the same local cart and favorites as the storefront.
 
-| Token | Value | Use |
-|---|---|---|
-| paper | #f7f8f6 | page background |
-| ink | #171a2b | text |
-| muted | #565b6e | secondary text |
-| blue | #1f35c4 | links, main buttons, focus |
-| pink | #ff8fb1 | the offset "print" shadow on artwork only |
-| line | #d5d8d2 | dividers |
+Edit [tokens](../css/tokens.css) first. Paper and wash frame the work, ink carries typography and rust marks primary actions. Accent adapts for dark backgrounds. Use the title stack for editorial headings and italic brand, and the text stack for controls. Preserve Arabic joining and logical spacing.
 
-- Type: Georgia for headings, system sans-serif for text. No downloads.
-- Spacing: 4, 8, 16, 24, 40, 64 px.
-- Radius: 2px. Shadow: only the pink offset.
-- Breakpoints: 40rem (tablet), 64rem (laptop). The product grid adapts by itself.
-- States: hover, focus-visible, disabled. Motion is reduced on request.
-
-- Editorial layer (approved redesign): sticky header, split hero, two-column product grid on phones, ink creator blocks, blue footer.
+Reuse components in js/components. Use visible labels, native form controls, keyboard focus and status regions. Keep card images square and the hero at 3:2. Use responsive grids and contain wide tables within their own scrolling region. Avoid automatic motion.

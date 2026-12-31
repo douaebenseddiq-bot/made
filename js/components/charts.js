@@ -70,7 +70,7 @@ function circle(data, hole, selected) {
   const total = data.reduce((sum, d) => sum + d[1], 0);
   const r = hole ? 65 : 42, width = hole ? 36 : 84;
   let start = 0;
-  return frame(...data.flatMap(([label, v, hint], i) => {
+  const graph = frame(...data.flatMap(([label, v, hint], i) => {
     const part = (v / total) * 100;
     // Arc paths render cleanly; a single 100% slice stops just short of closing.
     const point = (p) => { const a = (p / 50 - 0.5) * Math.PI; return `${100 + r * Math.cos(a)} ${112 + r * Math.sin(a)}`; };
@@ -80,6 +80,8 @@ function circle(data, hole, selected) {
     return [v ? tip(slice, hint) : slice, svg("rect", { x: 205, y: 40 + i * 24, width: 13, height: 13, fill: color(i) }),
       text(225, 51 + i * 24, `${short(label)}: ${v} (${Math.round(part)}%)`, "start")];
   }));
+  graph.setAttribute("viewBox", `0 0 400 ${Math.max(230, 45 + data.length * 24)}`);
+  return graph;
 }
 export const doughnut = (data) => circle(data, true);
 export const pie = (data, selected) => circle(data, false, selected);

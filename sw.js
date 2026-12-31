@@ -1,13 +1,16 @@
 // Offline mode: use the network first, fall back to the saved copy.
-const CACHE = "made-v10";
+const CACHE = "made-v13";
 const FILES = [
   "./",
   "404.html",
   "about.html",
+  "assets/c001.webp",
+  "assets/c002.webp",
   "assets/hero.svg",
   "assets/p001.svg",
   "assets/p001.webp",
   "assets/p002.svg",
+  "assets/p002.webp",
   "assets/p003.svg",
   "assets/p003.webp",
   "assets/p004.svg",
@@ -15,6 +18,7 @@ const FILES = [
   "assets/p005.svg",
   "assets/p005.webp",
   "assets/p006.svg",
+  "assets/p006.webp",
   "assets/studio.webp",
   "cart.html",
   "catalog.html",
@@ -71,8 +75,14 @@ const FILES = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    // Limit concurrent requests on small development servers.
+    for (let start = 0; start < FILES.length; start += 4) {
+      await cache.addAll(FILES.slice(start, start + 4));
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => event.waitUntil(

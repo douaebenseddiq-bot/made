@@ -1,3 +1,4 @@
+import { products } from "../data/products.js";
 import { site } from "../config.js";
 import { renderNav } from "../components/nav.js";
 import { findProduct } from "../services/shop.js";

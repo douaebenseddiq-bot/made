@@ -1,38 +1,19 @@
-# MADE: Phase 1 planning (proposed)
+# Template scope and verification
 
-## Problem and objective
-Independent creators need a curated place to present original work; customers need an easy way to discover it.
+The old phase-one plan has been superseded. See [README](../README.md) for current functionality and limits. No build pipeline or backend is part of the template.
 
-## Roles (first version)
-- Customer: browses, searches, saves and simulates a purchase.
-- Creator: appears through a public profile (no login or dashboard).
-- Administrator: later.
+## Repeatable browser checks
 
-## Requirements
-- R1 Homepage shows featured products and creators.
-- R2 Catalog supports search, category filter and sorting.
-- R3 Each product and creator has a detail page.
-- R4 Wishlist and cart survive a reload.
-- R5 Checkout is clearly labelled as simulated.
-- R6 Pages work on phones and by keyboard.
-- R7 Empty, loading, success and error states are handled.
+Run from the root against http://localhost:8000 using isolated Playwright contexts. Tests default to installed Edge. They do not use existing browser profiles.
 
-## Sitemap
-index.html, catalog.html, product.html?id=, creator.html?id=,
-signup.html, login.html, profile.html, cart.html, checkout.html, orders.html (also confirmation)
+- `node docs/test.cjs` exercises French, Arabic RTL and English with light and dark preferences. It measures document overflow at 320, 390, 768, 1024 and 1440 px on the principal screens, then interacts at desktop width. The browser uses reduced motion. Wide data tables have their own scroll regions.
+- The visitor journey covers home filters, informational routes, contact preview, public creator, catalog pagination, category, stock, sorting, empty search, wishlist, related products, gallery zoom, two sizes, quantity, removal and guest checkout. The account journey covers invalid and valid signup, guest wishlist transfer, profile, logout, buyer login and another simulated purchase.
+- Creator checks cover login, studio product creation, editing and removal, five chart selections, period/category controls, CSV download, management navigation, table sorting and searching, form actions and buying/selling mode changes. This is a flow suite, not exhaustive validation of every cell, field or CSV value.
+- `node docs/checks.cjs` enables service workers and checks offline product retrieval, skip link, menu keyboard controls, protected routes, wrong password, empty cart and checkout, missing product, sold-out state, search shortcut, reload and the stock limit shared by sizes.
+- `node docs/contrast.cjs` checks the nine core text/background pairs plus primary button colors in both themes at a 4.5:1 threshold. Minimum ratios were 5.45:1 in light mode and 5.95:1 in dark mode.
 
-## User journeys
-- Buy: Home > Catalog > Product > Cart > Checkout > Orders (confirmation)
-- Discover: Home > Creator > Product > Wishlist
-- Failures: no results, unknown id, out of stock, empty cart, invalid form
+## Visual review
 
-## Data model (prices in euro cents)
-- Category: id, name
-- Creator: id, name, bio, image
-- Product: id, name, description, price, categoryId, creatorId, images, stock, tags, featured
-- CartItem: productId, quantity
-- Wishlist: product ids
-- Order: id, items (productId, quantity, unitPrice), total, date
+The [screenshots](screenshots/) folder contains the home, catalog, product, login and dashboard at 390 and 1440 px in French light and Arabic dark modes. Dashboard totals are the result of simulated orders made by the tests. Screenshots capture the viewport, not the full scrollable page.
 
-## Folders
-css/ (tokens, base, components, pages), js/ (data, services, components, pages), assets/, docs/
+Remaining manual verification includes physical devices, additional browser engines, translation review by native speakers, screen reader testing and an end-to-end accessibility audit. No hosted error routing or production integrations were tested.

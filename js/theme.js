@@ -1,4 +1,5 @@
 // Runs before the page paints, so dark mode never flashes white.
+document.documentElement.classList.add("pending");
 let theme;
 try { theme = localStorage.getItem("made.theme"); } catch { /* storage blocked */ }
 document.documentElement.dataset.theme =

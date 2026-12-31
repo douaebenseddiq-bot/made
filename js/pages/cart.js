@@ -20,8 +20,10 @@ function row({ productId, quantity, size }, index) {
   };
   const remove = el("button", { type: "button", className: "button button--secondary" }, "Remove");
   Object.assign(remove.dataset, { action: "remove", id: productId, size });
+  const repeated = index > 0 && getCart()[index-1].productId === productId;
   return el("div", { className: "row" },
-    el("a", { href: `product.html?id=${productId}` }, el("img", {src: product.images[0], alt: "", width: 80, height: 80}), product.name, el("small", {}, size)),
+    repeated ? el("span", {}, product.name, " ", size) :
+      el("a", { href: `product.html?id=${productId}` }, el("img", {src: product.images[0], alt: "", width: 80, height: 80}), product.name, el("small", {}, size)),
     el("label", { className: "field" }, `Quantity (max ${max})`, input),
     step("Decrease", -1), step("Increase", 1),
     el("span", {}, formatPrice(product.price * quantity)),
@@ -38,7 +40,7 @@ function render() {
   const cart = getCart();
   if (!cart.length) {
     root.replaceChildren(el("p", {}, "Your cart is empty. ",
-      el("a", { href: "catalog.html" }, "Browse the catalog")));
+      el("a", { href: "catalog.html?stock=1" }, "Browse the catalog")));
     return;
   }
   root.replaceChildren(...cart.map(row),

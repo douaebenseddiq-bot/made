@@ -10,7 +10,7 @@ function renderCart() {
   if (!cart.length) return root.replaceChildren(el("p", {}, "Your cart is empty."));
   root.replaceChildren(
     el("ul", {}, ...cart.map((i) => el("li", {}, `${i.quantity} × ${findProduct(i.productId).name} ${i.size ?? ""}`))),
-    el("p", {}, `Total: ${formatPrice(cartTotal())}. `, ""));
+    el("p", {}, `Total: ${formatPrice(cartTotal())}`));
 }
 
 function renderWishlist() {

@@ -27,6 +27,11 @@ async function show() {
   if (wanted !== key) return; // a newer click won
   if (!view.title) return location.replace("dashboard.html");
   main.replaceChildren(view.node);
+  document.querySelectorAll(".toast").forEach(node => node.textContent = "");
+  if (main.contains(document.activeElement) || document.activeElement.closest(".sidebar")) {
+    main.tabIndex = -1;
+    main.focus();
+  }
   document.title = `${t(view.title)} | ${site.brand}`;
   renderNav();
   markSidebar();

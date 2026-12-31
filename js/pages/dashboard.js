@@ -40,6 +40,7 @@ export function mount(root) {
   const [periodField, period] = select("Period", [["0", "All time"], ["7", "Last 7 days"], ["30", "Last 30 days"], ["90", "Last 90 days"]]);
   const [categoryField, category] = select("Category", [["", "All"]]);
   const [chartField, chartType] = select("Chart type", [["all","Overview"], ["0","Line"], ["1","Bar"], ["2","Donut"], ["3","Pie"], ["4","Area"]]);
+  period.value = "7";
   chartType.id = "chart-type";
   const exportButton = el("button", { type: "button", className: "button button--secondary" }, "Export CSV");
   const stats = el("ul", { className: "makers" });
@@ -71,12 +72,12 @@ export function mount(root) {
     category.value = categories.some((c) => c.id === chosen) ? chosen : "";
     const days = Number(period.value), list = current();
     const inCategory = products.filter((p) => !category.value || p.categoryId === category.value);
-    const cards = [["Revenue", formatPrice(list.reduce((n, s) => n + s.total, 0)), "manage.html?entity=orders"],
-      ["Products", inCategory.length, "studio.html"], ["Categories", categories.length, "manage.html?entity=categories"],
-      ["Creators", creators.length, "manage.html?entity=creators"], ["Orders", new Set(list.map(s => s.id)).size, "manage.html?entity=orders"],
-      ["Users", auth.users().length, "manage.html?entity=users"]];
-    stats.replaceChildren(...cards.map(([label, count, href]) =>
-      el("li", {}, el("strong", {}, String(count)), el("p", {}, label))));
+    const cards = [["Revenue", formatPrice(list.reduce((n, s) => n + s.total, 0))],
+      ["Products", inCategory.length], ["Categories", categories.length],
+      ["Creators", creators.length], ["Orders", new Set(list.map(s => s.id)).size],
+      ["Users", auth.users().length]];
+    stats.replaceChildren(...cards.map(([label, count]) =>
+      el("li", {}, el("strong", {dir:"ltr"}, String(count)), el("p", {}, label))));
 
     const has = list.length > 0, series = daily(list, days);
     const units = group(list, (s) => s.product?.name ?? t("Removed product"), (s) => s.quantity).slice(0, 5);

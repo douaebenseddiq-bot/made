@@ -26,6 +26,7 @@ for (const creator of creators) {
   const link = document.createElement("a");
   link.href = `creator.html?id=${creator.id}`;
   link.textContent = creator.name;
+  if (creator.image) item.append(el("img", {src:creator.image, alt:"", width:110, height:110, loading:"lazy"}));
   item.append(link, Object.assign(document.createElement("p"), { textContent: creator.bio }));
   document.querySelector("#creators")?.append(item);
 }
