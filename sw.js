@@ -1,7 +1,9 @@
 // Offline mode: use the network first, fall back to the saved copy.
-const CACHE = "made-v8";
+const CACHE = "made-v9";
 const FILES = [
   "./",
+  "404.html",
+  "about.html",
   "assets/hero.svg",
   "assets/p001.svg",
   "assets/p001.webp",
@@ -17,6 +19,7 @@ const FILES = [
   "cart.html",
   "catalog.html",
   "checkout.html",
+  "contact.html",
   "creator-login.html",
   "creator.html",
   "css/base.css",
@@ -25,6 +28,7 @@ const FILES = [
   "dashboard.html",
   "data/products.json",
   "design-system.html",
+  "faq.html",
   "index.html",
   "js/components/charts.js",
   "js/components/data-table.js",
@@ -44,6 +48,7 @@ const FILES = [
   "js/pages/creator.js",
   "js/pages/dashboard.js",
   "js/pages/home.js",
+  "js/pages/info.js",
   "js/pages/manage.js",
   "js/pages/orders.js",
   "js/pages/product.js",

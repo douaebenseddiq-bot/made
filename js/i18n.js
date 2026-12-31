@@ -1,6 +1,23 @@
 // Interface translation. English text in the page is the key; product content is left as written.
 import { site } from "./config.js";
 const WORDS = `
+A place for independent printmakers and ceramicists.|Un espace pour les créateurs d’affiches et les céramistes indépendants.|مساحة لفناني الطباعة والخزف المستقلين.
+Explore the collection by studio. Each piece links to the artist and their other work.|Explorez la collection par atelier. Chaque pièce vous mène à l’artiste et à ses autres œuvres.|تصفّح المجموعة حسب الورشة. تقودك كل قطعة إلى الفنان وأعماله الأخرى.
+Demo form. Your message stays on this page. No email is sent.|Formulaire de démonstration. Votre message reste sur cette page. Aucun e-mail ne sera envoyé.|نموذج تجريبي. تبقى رسالتك هنا ولا يُرسل أي بريد إلكتروني.
+Message|Message|الرسالة
+Preview message|Prévisualiser le message|معاينة الرسالة
+Preview only|Aperçu uniquement|معاينة فقط
+Can I place a real order?|Puis-je passer une vraie commande ?|هل يمكنني تقديم طلب حقيقي؟
+Checkout only records a simulation in this browser. There is no payment or delivery.|La commande est simulée dans ce navigateur. Aucun paiement ni livraison.|يُسجل الطلب كتجربة داخل هذا المتصفح فقط. لا دفع ولا توصيل.
+How are prices calculated?|Comment sont calculés les prix ?|كيف تحسب الأسعار؟
+Prices are set in euros. Dirham amounts use a fixed demo rate.|Les prix sont fixés en euros. Les montants en dirhams utilisent un taux fixe de démonstration.|الأسعار باليورو وتعتمد مبالغ الدرهم على سعر صرف تجريبي ثابت.
+Where are my favorites?|Où sont mes favoris ?|أين أجد مفضلاتي؟
+Use the heart in the header. Saved pieces stay in this browser.|Cliquez sur le cœur en haut de page. Les pièces enregistrées restent dans ce navigateur.|اضغط على القلب أعلى الصفحة. تبقى القطع المحفوظة في هذا المتصفح.
+Page not found|Page introuvable|الصفحة غير موجودة
+This address does not match a page.|Aucune page ne correspond à cette adresse.|لا توجد صفحة بهذا العنوان.
+Design system|Système de design|نظام التصميم
+Buttons and fields|Boutons et champs|الأزرار والحقول
+
 Sizes (comma separated)|Tailles (séparées par des virgules)|المقاسات (افصل بينها بفاصلة إنجليزية)
 Prints inspired by the coast.|Affiches inspirées du littoral.|مطبوعات مستوحاة من الساحل.
 Small objects, shaped by hand.|Petits objets façonnés à la main.|قطع صغيرة مصنوعة يدوياً.

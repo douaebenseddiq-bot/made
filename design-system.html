@@ -4,33 +4,24 @@
   <meta charset="UTF-8">
   <script src="js/theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MADE design system</title>
+  <title>Design system | MADE</title>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/pages/info.js"></script>
 </head>
 <body>
-  <header class="container nav">
-    <strong>MADE</strong>
-    <nav aria-label="Example"><a href="#buttons">Buttons</a> <a href="#cards">Cards</a></nav>
-  </header>
-  <main class="container">
+  <header class="container nav" id="site-header"></header>
+  <main class="container prose">
     <h1>Design system</h1>
-    <h2 id="buttons">Buttons and fields</h2>
-    <p>
-      <button class="button" type="button">Add to cart</button>
-      <button class="button button--secondary" type="button">Save to wishlist</button>
-      <button class="button" type="button" disabled>Sold out</button>
-    </p>
-    <label class="field">Search products <input type="search"></label>
-    <h2 id="cards">Product card</h2>
-    <div class="product-grid">
-      <article class="product-card">
-        <div class="product-card__art" role="img" aria-label="Placeholder for artwork"></div>
-        <h3>Tide Study</h3>
-        <p>Noor Vale, €25.00</p>
-      </article>
-    </div>
+    <div class="swatches" aria-hidden="true"></div>
+    <h2>Buttons and fields</h2>
+    <label class="field">Search <input type="search"></label>
+    <button class="button" disabled>Sold out</button>
+    <button class="button button--secondary" type="button" id="example">Clear filters</button>
+    <h2>Products</h2><div class="product-grid"></div>
+    <h2>Status</h2><div id="states"></div>
+    <h2>Categories</h2><div id="table"></div>
   </main>
 </body>
 </html>
