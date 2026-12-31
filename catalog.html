@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalog | MADE</title>
+  <link rel="preload" href="data/products.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/pages/catalog.js"></script>
+</head>
+<body>
+  <header class="container nav" id="site-header"></header>
+  <main class="container">
+    <h1>Catalog</h1>
+    <div class="filters">
+      <label class="field">Search (press /) <input type="search" id="search"></label>
+      <label class="field">Category <select id="category"><option value="">All</option></select></label>
+      <label class="field">Sort <select id="sort">
+        <option value="">Default</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="name">Name</option>
+      </select></label>
+    </div>
+    <p><label><input type="checkbox" id="stock"> In stock only</label>
+      <button type="button" class="button button--secondary" id="clear">Clear filters</button></p>
+    <p id="count" role="status"></p>
+    <div class="product-grid" id="catalog"></div>
+    <nav id="pager" aria-label="Pagination"></nav>
+  </main>
+</body>
+</html>

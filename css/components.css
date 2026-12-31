@@ -1,0 +1,99 @@
+.nav { position: sticky; top: 0; z-index: 5; width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3);
+  padding: var(--space-2) max(1rem, (100% - 72rem) / 2); background: var(--paper); border-bottom: 1px solid var(--line); min-height: 4.5rem; }
+.nav a { color: var(--ink); text-decoration: none; padding: var(--space-2); }
+.nav strong { font: 700 1.75rem var(--font-title); letter-spacing: 0; }
+.nav nav { margin-inline-start: auto; display: flex; align-items: center; gap: var(--space-2); }
+.nav nav a { background: linear-gradient(var(--pink), var(--pink)) left bottom / 0 3px no-repeat; transition: background-size .25s; }
+.nav nav a:hover, .nav [aria-current="page"] { background-size: 100% 3px; }
+.icon-button { display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+.menu-button { display: none; }
+@media (max-width: 40rem) {
+  .menu-button { display: inline-grid; margin-inline-start: auto; }
+  .nav nav { display: none; width: 100%; flex-direction: column; align-items: stretch; }
+  .nav nav.is-open { display: flex; animation: rise .2s ease-out; }
+}
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--surface); padding: var(--space-3); }
+.offline { width: 100%; margin: 0; text-align: center; background: var(--pink); color: var(--on-blue); }
+
+.button { display: inline-block; min-height: 2.75rem; padding: var(--space-2) var(--space-4); border: 2px solid var(--red); border-radius: var(--radius);
+  background: var(--red); color: var(--on-blue); font: 600 1rem var(--font-text); text-decoration: none; cursor: pointer; transition: filter .2s; }
+a.button { color: var(--on-blue); }
+.button:hover:not(:disabled) { filter: brightness(1.15); }
+.button--secondary, a.button--secondary { background: transparent; color: var(--blue); }
+.button:disabled { opacity: .45; cursor: not-allowed; }
+.field { display: grid; gap: var(--space-1); max-width: 22rem; margin-bottom: var(--space-3); font-weight: 600; }
+.field input, .field select { min-height: 2.75rem; padding: var(--space-2) var(--space-3); border: 1px solid var(--muted); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; }
+.error { color: var(--blue); margin: 0 0 var(--space-3); }
+
+.hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-5); align-items: center; padding-block: var(--space-4) var(--space-6); }
+.hero h1 { margin-block: var(--space-3); }
+.hero em { color: var(--blue); }
+.eyebrow { margin: 0; font-weight: 600; color: var(--blue); }
+.hero__art img { width: 100%; aspect-ratio: 3 / 2; border-radius: var(--radius); }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--space-5) var(--space-4); }
+.product-card { display: flex; flex-wrap: wrap; align-content: start; gap: var(--space-2); border: 1px solid var(--line); }
+.product-card > a, .product-card h3, .product-card p { width: 100%; margin: 0; }
+.product-card h3 a { color: var(--ink); text-decoration: none; }
+.product-card p { color: var(--muted); }
+.product-card .button { flex: 1; padding-inline: var(--space-2); }
+.product-card__art { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--line); border-radius: 4px; transition: filter .2s; }
+.product-card a:hover .product-card__art { filter: brightness(1.05); }
+.product-hero { width: min(100%, 26rem); border-radius: var(--radius); }
+.filters, .row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); }
+.row { border-bottom: 1px solid var(--line); padding-block: var(--space-3); }
+.row .field { margin: 0; }
+.makers { list-style: none; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.makers li { background: var(--surface); border-top: 4px solid var(--red); padding: var(--space-4); }
+.makers a { font: 1.75rem var(--font-title); }
+dt { font-weight: 700; } dd { margin: 0 0 var(--space-2); }
+.toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 9; background: var(--ink); color: var(--paper); padding: var(--space-3); }
+.toast:empty { padding: 0; }
+.footer { margin-top: var(--space-6); border-top: 6px solid var(--pink); background: var(--navy); color: #f5f6f9; padding: var(--space-5) max(1rem, (100% - 72rem) / 2); }
+@keyframes rise { from { opacity: 0; translate: 0 .75rem; } }
+[data-mode="selling"] :is([data-action="add"], [data-action="wish"], #my-cart, h2:has(+ #my-cart), h2:has(+ #empty), #empty, #wishlist) { display: none; }
+.field textarea { min-height: 5rem; padding: var(--space-2); border: 1px solid var(--muted); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; }
+.language { min-height: 2.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; }
+.layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); align-items: start; }
+.sidebar { display: grid; gap: var(--space-1); padding: var(--space-4) var(--space-3); }
+.sidebar a { padding: var(--space-2) var(--space-3); color: var(--ink); text-decoration: none; border-inline-start: 4px solid transparent; }
+@media (max-width: 48rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { display: flex; flex-wrap: wrap; }
+}
+[dir="rtl"] .toast { right: auto; left: 1rem; }
+[dir="rtl"] h1 { letter-spacing: 0; }
+[dir="rtl"] .skip { left: auto; right: -999px; }
+[dir="rtl"] .skip:focus { right: 1rem; }
+.user-name { margin-inline-start: var(--space-1); font-weight: 600; vertical-align: super; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: var(--space-2) var(--space-3); text-align: start; border-bottom: 1px solid var(--line); }
+th button { border: 0; background: none; color: inherit; font: 700 1rem var(--font-text); cursor: pointer; padding: var(--space-2) 0; }
+tbody tr { transition: background .15s; }
+.table-actions { white-space: nowrap; }
+.table-actions .button { margin-inline-end: var(--space-2); }
+.pager { display: flex; justify-content: center; align-items: center; gap: var(--space-3); margin-block: var(--space-4); }
+.pager[hidden] { display: none; }
+.chart-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.chart { margin: 0; padding: var(--space-3); background: var(--surface); border-top: 4px solid var(--red); }
+.chart figcaption { font: 700 1.25rem var(--font-title); }
+.chart svg { display: block; width: 100%; height: auto; fill: var(--ink); font-size: 11px; }
+
+/* Surfaces swap the text tokens, so contents stay readable on navy or storm grey. */
+:is(.nav, .sidebar, .chart, .makers li, .table-wrap, .product-card, main form, main dl, .field input, .field select, .field textarea, .language, .skip:focus) {
+  --ink: var(--surface-ink); --muted: var(--surface-muted); --blue: var(--surface-accent); --line: var(--surface-line);
+  background: var(--surface); color: var(--ink); }
+.product-card, main form, main dl { padding: var(--space-3); border-radius: var(--radius); }
+tbody tr:hover { background: color-mix(in srgb, var(--red) 22%, transparent); }
+.sidebar a:hover, .sidebar [aria-current] { background: color-mix(in srgb, var(--red) 25%, transparent); border-color: var(--red); }
+.chart { min-width: 0; }
+.legend, .note { margin: var(--space-1) 0; color: var(--muted); }
+.key { display: inline-block; width: .8rem; height: .8rem; margin-inline-end: var(--space-2); background: var(--c1); }
+.key--2 { background: var(--c2); }
+.tooltip { position: fixed; z-index: 20; pointer-events: none; padding: var(--space-1) var(--space-2); background: var(--navy); color: #f5f6f9; border: 1px solid var(--red); border-radius: var(--radius); }
+/* Hold space while data loads, so the page does not jump. */
+.product-grid:empty, .makers:empty { min-height: 24rem; }
+main { min-height: 80vh; }
+/* The sidebar already has these links. */
+body:has(.sidebar) .nav nav :is(a[href="dashboard.html"], a[href="studio.html"]) { display: none; }

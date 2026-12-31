@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up | MADE</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/pages/auth.js"></script>
+</head>
+<body>
+  <header class="container nav" id="site-header"></header>
+  <main class="container">
+    <h1>Create your account</h1>
+    <form id="auth" novalidate>
+      <label class="field">Name <input name="name" type="text" autocomplete="name" aria-describedby="name-error"></label>
+      <p class="error" id="name-error"></p>
+      <label class="field">Email <input name="email" type="email" autocomplete="email" aria-describedby="email-error"></label>
+      <p class="error" id="email-error"></p>
+      <label class="field">Password (8 characters or more) <input name="password" type="password" autocomplete="new-password" aria-describedby="password-error"></label>
+      <p class="error" id="password-error"></p>
+      <label class="field">Confirm password <input name="confirm" type="password" autocomplete="new-password" aria-describedby="confirm-error"></label>
+      <p class="error" id="confirm-error"></p>
+      <p><button class="button">Sign up</button></p>
+      <p class="error" id="form-error" role="alert"></p>
+    </form>
+    <p>Already have an account? <a href="login.html">Log in</a></p>
+  </main>
+</body>
+</html>

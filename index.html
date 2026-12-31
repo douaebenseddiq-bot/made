@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MADE</title>
+  <link rel="preload" href="data/products.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/pages/home.js"></script>
+</head>
+<body>
+  <header class="container nav" id="site-header"></header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Independent studios, small runs</p>
+        <h1>Original work, by the people who <em>make it.</em></h1>
+        <p>Prints and handmade objects you won’t find on a supermarket shelf.</p>
+        <p><a class="button" href="catalog.html">Shop the collection</a> <a class="button button--secondary" id="signup-cta" href="signup.html">Sign up</a></p>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <img src="assets/hero.svg" alt="" width="600" height="400" fetchpriority="high">
+      </div>
+    </section>
+    <h2>Featured this week</h2>
+    <div class="product-grid" id="featured"></div>
+    <h2>Meet the makers</h2>
+    <ul id="creators" class="makers"></ul>
+  </main>
+</body>
+</html>

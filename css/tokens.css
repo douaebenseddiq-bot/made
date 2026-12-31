@@ -1,0 +1,20 @@
+/* Shared design values: a warm gallery: cream, ink and burnt orange. */
+:root {
+  /* Light: storm grey page, deep navy surfaces. Red is the accent in both. */
+  color-scheme: light;
+  --navy: #171513; --storm: #2b2723; --red: #b83d0b;
+  --paper: #f5ede3; --ink: #171513; --muted: #5c554e; --line: #d9ccbd;
+  --blue: #9a3208; --on-blue: #fff; --pink: var(--red);
+  --surface: #fbf7f1; --surface-ink: #171513; --surface-muted: #5c554e; --surface-accent: #9a3208; --surface-line: #d9ccbd;
+  --c1: #b83d0b; --c2: #e8772e; --c3: #1f3550; --c4: #56704f; --c5: #c59a6d; --c6: #6d655d;
+  --font-title: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-text: Avenir, "Segoe UI", system-ui, sans-serif;
+  --space-1: .25rem; --space-2: .5rem; --space-3: 1rem; --space-4: 1.5rem; --space-5: 2.5rem; --space-6: 4.5rem;
+  --radius: 8px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171513; --ink: #f5ede3; --muted: #c9bdb0; --line: #4a433c;
+  --blue: #ff9a6b; --surface: #24201d; --surface-ink: #f5ede3; --surface-muted: #c9bdb0; --surface-accent: #ff9a6b; --surface-line: #4a433c;
+  --c3: #9db4d6; --c4: #93b08a; --c6: #b5aba1;
+}
