@@ -1,5 +1,5 @@
 // Offline mode: use the network first, fall back to the saved copy.
-const CACHE = "made-v14";
+const CACHE = "made-v15";
 const FILES = [
   "./",
   "404.html",

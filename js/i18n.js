@@ -1,6 +1,13 @@
 // Interface translation. English text in the page is the key; product content is left as written.
 import { site } from "./config.js";
 const WORDS = `
+Clothing|Vêtements|ملابس
+Tableaux|Tableaux|لوحات
+Relaxed clothing in natural cloth.|Des vêtements décontractés en tissu naturel.|ملابس مريحة من أقمشة طبيعية.
+Warm abstract tableaux for everyday rooms.|Des tableaux abstraits aux tons chauds pour la maison.|لوحات تجريدية دافئة للمنزل.
+A relaxed natural-cloth shirt.|Chemise ample en tissu naturel.|قميص فضفاض من نسيج طبيعي.
+A warm abstract tableau for a quiet room.|Un tableau abstrait aux tons chauds pour une pièce calme.|لوحة تجريدية بألوان دافئة لغرفة هادئة.
+A sculptural ceramic vase with a soft loop silhouette.|Vase en céramique à la silhouette arrondie.|مزهرية خزفية ذات انحناءة دائرية.
 Unknown creator|Créateur inconnu|مبدع غير معروف
 A place for independent printmakers and ceramicists.|Un espace pour les créateurs d’affiches et les céramistes indépendants.|مساحة لفناني الطباعة والخزف المستقلين.
 Explore the collection by studio. Each piece links to the artist and their other work.|Explorez la collection par atelier. Chaque pièce vous mène à l’artiste et à ses autres œuvres.|تصفّح المجموعة حسب الورشة. تقودك كل قطعة إلى الفنان وأعماله الأخرى.

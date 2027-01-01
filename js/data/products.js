@@ -1,12 +1,29 @@
 import { state } from "../components/ui.js";
 // Fictional demo data lives in data/products.json. Prices are in euro cents.
 // Creators' changes are kept in this browser and replace the demo list.
-function saved(key) {
+// Append only new batches to an older Studio snapshot. Remember the import so
+// a later Studio deletion stays deleted, including across page reloads.
+function saved(key, seed) {
   try {
     const list = JSON.parse(localStorage.getItem(key));
-    return Array.isArray(list) ? list : null;
+    const marker = key + ".imported";
+    if (!Array.isArray(list)) {
+      const current = [...new Set(seed.map(item => item.batch).filter(Boolean))];
+      if (current.length) localStorage.setItem(marker, JSON.stringify(current));
+      return seed;
+    }
+    const batches = new Set(JSON.parse(localStorage.getItem(marker) || "[]"));
+    const fresh = seed.filter(item => item.batch && !batches.has(item.batch));
+    if (!fresh.length) return list;
+    const ids = new Set(list.map(item => item.id));
+    const merged = [...fresh.filter(item => !ids.has(item.id)), ...list];
+    try {
+      localStorage.setItem(key, JSON.stringify(merged));
+      localStorage.setItem(marker, JSON.stringify([...new Set([...batches, ...fresh.map(item => item.batch)])]));
+    } catch { /* Keep this view usable even if storage is full. */ }
+    return merged;
   } catch {
-    return null;
+    return seed;
   }
 }
 
@@ -23,9 +40,9 @@ async function loadData() {
     if (![data.products,data.categories,data.creators].every(Array.isArray)) throw new Error("Invalid catalog");
     clearTimeout(slow);
     message.remove();
-    data.products = saved("made.catalog") ?? data.products;
-    data.categories = saved("made.categories") ?? data.categories;
-    data.creators = saved("made.creators") ?? data.creators;
+    data.products = saved("made.catalog", data.products);
+    data.categories = saved("made.categories", data.categories);
+    data.creators = saved("made.creators", data.creators);
     return data;
   } catch (error) {
     console.error(error);
