@@ -54,22 +54,25 @@ async function exercise(browser,lang,theme) {
     await click("[data-nav=theme]");
     await layout("home");
     assert.equal(await p.locator("header a[href='orders.html']").count(),0);
-    await click("#choices button:last-child");
+    await click("#choices button[value=cat-rugs]");
     assert.equal(await p.locator("#featured article").count(),2);
     for(const name of ["about","faq","404","design-system","contact"]){
       await go(name+".html"); await layout(name);
     }
     await fill("name","Demo"); await fill("email","test@example.org"); await fill("message","Hello");
     await click("#contact button"); await ready("output:not(:empty)");
-    await go("creator.html?id=c001"); await layout("creator");
+    await go("creator.html?id=collection");assert.equal(await p.locator("#works article").count(),25); await layout("creator");
     await go("catalog.html","#catalog article"); await layout("catalog");
+    await at("#category").selectOption("cat-jewelry");
+    assert.equal(await p.locator("#catalog article").count(),4);
+    await click("#clear");
     await click("#pager button:last-child");
     assert.match(p.url(),/page=2/);
     await at("#category").selectOption("cat-objects"); await click("#stock");
     await at("#sort").selectOption("low");
     await at("#search").fill("no results here");
     await ready("#catalog:empty"); await click("#clear");
-    await click("button[data-id=p001][data-action=wish]");
+    await click("button[data-id=p013][data-action=wish]");
     await go("wishlist.html","#wishlist article"); await layout("wishlist");
     await click("[data-action=add]"); await ready("#related article"); await layout("product");
     await click(".thumbs button:last-child"); await ready(".frame.zoom");
@@ -107,7 +110,7 @@ async function exercise(browser,lang,theme) {
     await click(".filters button");assert.equal((await download).suggestedFilename(),"sales.csv");
     for(const entity of ["orders","users","creators","categories"]){
       await click(".sidebar a[href$='="+entity+"']");await ready("main form");await p.waitForURL("**/manage.html?entity="+entity);
-      await layout(entity);await click("th button");await at(".filters input").fill("xxxxx");
+      await layout(entity);await p.locator(".filters select").last().selectOption("25");await click("th button");await at(".filters input").fill("xxxxx");
       await ready("tbody:empty");await at(".filters input").fill("");await ready("tbody tr");
       const add = async()=>{await click("main form button");await ready("main .toast:not(:empty), body>.toast:not(:empty)")};
       if(entity==="orders") await fill("quantity","4");
