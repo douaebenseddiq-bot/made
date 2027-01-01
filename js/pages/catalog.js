@@ -11,7 +11,7 @@ const sort = document.querySelector("#sort");
 
 const stock = document.querySelector("#stock");
 
-const PER_PAGE = 4;
+const PER_PAGE = 12;
 let page = Math.trunc(Number(new URLSearchParams(location.search).get("page"))) || 1;
 const sorters = {
   low: (a, b) => a.price - b.price,
@@ -25,7 +25,7 @@ function render() {
   const result = products.filter((p) =>
     (!stock.checked || p.stock > 0) &&
     (!category.value || p.categoryId === category.value) &&
-    [p.name, creatorName(p.creatorId), t(categories.find(c => c.id === p.categoryId)?.name ?? ""), ...p.tags].join(" ").toLowerCase().includes(term));
+    [p.name, t(p.description), t(creatorName(p.creatorId)), t(categories.find(c => c.id === p.categoryId)?.name ?? ""), ...p.tags].join(" ").toLowerCase().includes(term));
   if (sorters[sort.value]) result.sort(sorters[sort.value]);
   document.querySelector("#catalog").replaceChildren(...result.slice((page = Math.max(1, Math.min(page, Math.ceil(result.length / PER_PAGE)))) * PER_PAGE - PER_PAGE, page * PER_PAGE).map(createProductCard));
   renderPager(document.querySelector("#pager"), page, Math.ceil(result.length / PER_PAGE), (next) => { page = next; render(); });

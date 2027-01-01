@@ -15,6 +15,36 @@
     {
       "id": "cat-clothing",
       "name": "Clothing"
+    },
+    {
+      "id": "cat-jewelry",
+      "name": "Jewelry",
+      "batch": "collection-25"
+    },
+    {
+      "id": "cat-furniture",
+      "name": "Furniture",
+      "batch": "collection-25"
+    },
+    {
+      "id": "cat-rugs",
+      "name": "Rugs",
+      "batch": "collection-25"
+    },
+    {
+      "id": "cat-textiles",
+      "name": "Textiles",
+      "batch": "collection-25"
+    },
+    {
+      "id": "cat-lighting",
+      "name": "Lighting",
+      "batch": "collection-25"
+    },
+    {
+      "id": "cat-incense",
+      "name": "Incense holders",
+      "batch": "collection-25"
     }
   ],
   "creators": [
@@ -41,9 +71,446 @@
       "name": "Aya Canvas",
       "bio": "Warm abstract tableaux for everyday rooms.",
       "image": "https://i.pinimg.com/474x/9c/ea/ac/9ceaac6c98903603d67a36be7e95035e.jpg"
+    },
+    {
+      "id": "collection",
+      "name": "Studio selection",
+      "bio": "A guest collection. Maker credits are pending.",
+      "batch": "collection-25"
     }
   ],
   "products": [
+    {
+      "id": "p010",
+      "name": "Terre de Sienne",
+      "description": "Ochre and lilac shapes crossed by long cream lines.",
+      "price": 14800,
+      "categoryId": "cat-tableaux",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p010.png"
+      ],
+      "stock": 1,
+      "tags": [
+        "tableaux"
+      ],
+      "featured": true,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p017",
+      "name": "Facettes",
+      "description": "Diamond-shaped earrings in teal, mustard and warm brown.",
+      "price": 2400,
+      "categoryId": "cat-jewelry",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p017.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "jewelry"
+      ],
+      "featured": true,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p025",
+      "name": "Volute",
+      "description": "A sculptural spiral lamp with a softly striped shade.",
+      "price": 13200,
+      "categoryId": "cat-lighting",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p025.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "lighting"
+      ],
+      "featured": true,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p034",
+      "name": "Halo solaire",
+      "description": "A freeform rug with concentric waves of amber and orange.",
+      "price": 27500,
+      "categoryId": "cat-rugs",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p034.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "rugs"
+      ],
+      "featured": true,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p013",
+      "name": "Contact Sheet",
+      "description": "Black button-front jacket with a collage of photographs.",
+      "price": 11500,
+      "categoryId": "cat-clothing",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p013.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "clothing"
+      ],
+      "featured": true,
+      "batch": "collection-25",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    {
+      "id": "p027",
+      "name": "Rituel",
+      "description": "A round speckled tray with matching incense and match holders.",
+      "price": 3800,
+      "categoryId": "cat-incense",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p027.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "incense"
+      ],
+      "featured": true,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p023",
+      "name": "Trio Atlas",
+      "description": "Three patterned cushions in charcoal, sand and brick red.",
+      "price": 6900,
+      "categoryId": "cat-textiles",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p023.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "textiles"
+      ],
+      "featured": true,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p033",
+      "name": "Prisme",
+      "description": "An irregular rug with rippling bands of rainbow color.",
+      "price": 29500,
+      "categoryId": "cat-rugs",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p033.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "rugs"
+      ],
+      "featured": true,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p012",
+      "name": "Grand Bleu",
+      "description": "A square canvas in cobalt and turquoise with golden accents.",
+      "price": 16900,
+      "categoryId": "cat-tableaux",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p012.webp"
+      ],
+      "stock": 1,
+      "tags": [
+        "tableaux"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p016",
+      "name": "Rosée",
+      "description": "Slender gold-tone drops ending in white oval beads.",
+      "price": 3200,
+      "categoryId": "cat-jewelry",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p016.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "jewelry"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p019",
+      "name": "Rive brute",
+      "description": "A dining table with a wide top and a naturally uneven edge.",
+      "price": 79000,
+      "categoryId": "cat-furniture",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p019.webp"
+      ],
+      "stock": 1,
+      "tags": [
+        "furniture"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p021",
+      "name": "Mandarine",
+      "description": "A vivid orange rug with a central medallion and intricate border.",
+      "price": 21000,
+      "categoryId": "cat-rugs",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p021.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "rugs"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p011",
+      "name": "Brume indigo",
+      "description": "A pale sky above deep blue and violet silhouettes.",
+      "price": 12500,
+      "categoryId": "cat-tableaux",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p011.webp"
+      ],
+      "stock": 1,
+      "tags": [
+        "tableaux"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p014",
+      "name": "Givre",
+      "description": "Drop earrings with clusters of translucent beads on fine chains.",
+      "price": 3600,
+      "categoryId": "cat-jewelry",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p014.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "jewelry"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p015",
+      "name": "Éclats de crème",
+      "description": "Cream geometric earrings with textured gold-tone edges.",
+      "price": 2900,
+      "categoryId": "cat-jewelry",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p015.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "jewelry"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p018",
+      "name": "Établi Duo",
+      "description": "A pale wood workbench with an attached round seat and vise.",
+      "price": 38900,
+      "categoryId": "cat-furniture",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p018.webp"
+      ],
+      "stock": 1,
+      "tags": [
+        "furniture"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p020",
+      "name": "Jardin azur",
+      "description": "A blue floral rug with a dark border and pale fringe.",
+      "price": 18500,
+      "categoryId": "cat-rugs",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p020.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "rugs"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p022",
+      "name": "Craie",
+      "description": "An ivory rug with a delicate tonal pattern.",
+      "price": 24500,
+      "categoryId": "cat-rugs",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p022.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "rugs"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p024",
+      "name": "Les Gardiens",
+      "description": "A pair of lamps with carved figures and cylindrical cream shades.",
+      "price": 16500,
+      "categoryId": "cat-lighting",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p024.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "lighting"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p026",
+      "name": "Obélisque",
+      "description": "A dark faceted lamp base under a wide white shade.",
+      "price": 11900,
+      "categoryId": "cat-lighting",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p026.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "lighting"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p028",
+      "name": "Souffle",
+      "description": "A sculpted face holds an incense stick above a long tray.",
+      "price": 2800,
+      "categoryId": "cat-incense",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p028.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "incense"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p029",
+      "name": "Pli de sable",
+      "description": "A low, wave-shaped incense holder in warm ivory.",
+      "price": 2200,
+      "categoryId": "cat-incense",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p029.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "incense"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p030",
+      "name": "Chœur",
+      "description": "A group of round sculpted faces in glossy and metallic tones.",
+      "price": 4500,
+      "categoryId": "cat-objects",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p030.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "objects"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p031",
+      "name": "Paumes d’ambre",
+      "description": "A small vase and a hand-shaped dish with orange marbling.",
+      "price": 5500,
+      "categoryId": "cat-objects",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p031.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "objects"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
+    {
+      "id": "p032",
+      "name": "Dunes",
+      "description": "Broad terracotta, cream and charcoal curves on a rectangular rug.",
+      "price": 26500,
+      "categoryId": "cat-rugs",
+      "creatorId": "collection",
+      "images": [
+        "assets/collection/p032.webp"
+      ],
+      "stock": 5,
+      "tags": [
+        "rugs"
+      ],
+      "featured": false,
+      "batch": "collection-25"
+    },
     {
       "id": "p001",
       "name": "Tide Study",
@@ -58,7 +525,7 @@
       "tags": [
         "sea"
       ],
-      "featured": true,
+      "featured": false,
       "sizes": [
         "21 × 30 cm",
         "30 × 40 cm"
@@ -98,7 +565,7 @@
       "tags": [
         "ceramic"
       ],
-      "featured": true
+      "featured": false
     },
     {
       "id": "p004",
@@ -112,7 +579,7 @@
       ],
       "stock": 5,
       "tags": [],
-      "featured": true,
+      "featured": false,
       "sizes": [
         "21 × 30 cm",
         "30 × 40 cm"
@@ -130,7 +597,7 @@
       ],
       "stock": 6,
       "tags": [],
-      "featured": true
+      "featured": false
     },
     {
       "id": "p006",
@@ -161,7 +628,7 @@
         "clothing",
         "linen"
       ],
-      "featured": true,
+      "featured": false,
       "sizes": [
         "S",
         "M",
@@ -183,7 +650,7 @@
         "tableau",
         "abstract"
       ],
-      "featured": true,
+      "featured": false,
       "sizes": [
         "30 × 40 cm",
         "50 × 70 cm"
@@ -204,7 +671,7 @@
         "ceramic",
         "vase"
       ],
-      "featured": true
+      "featured": false
     }
   ]
 }

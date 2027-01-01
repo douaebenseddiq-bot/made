@@ -13,7 +13,7 @@ export const site = {
     kicker: "Independent studios, small runs",
     title: "The art of living,",
     emphasis: "handmade.",
-    intro: "Discover original prints and handmade ceramics from independent artists.",
+    intro: "Explore paintings, jewelry and objects for the home.",
     action: "Shop the collection",
     featured: "Our selection",
     makers: "Meet the makers"

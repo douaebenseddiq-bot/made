@@ -1,6 +1,40 @@
 // Interface translation. English text in the page is the key; product content is left as written.
 import { site } from "./config.js";
 const WORDS = `
+Explore paintings, jewelry and objects for the home.|Découvrez des tableaux, des bijoux et des objets pour la maison.|اكتشف لوحات ومجوهرات وقطعاً للمنزل.
+Jewelry|Bijoux|مجوهرات
+Furniture|Mobilier|أثاث
+Rugs|Tapis|سجاد
+Textiles|Textiles|منسوجات
+Lighting|Luminaires|إضاءة
+Incense holders|Porte-encens|حوامل البخور
+Studio selection|Sélection de l’atelier|مختارات الاستوديو
+A guest collection. Maker credits are pending.|Collection invitée. Les noms des créateurs restent à confirmer.|مجموعة ضيفة. أسماء المبدعين قيد التأكيد.
+Ochre and lilac shapes crossed by long cream lines.|Formes ocre et lilas traversées de longs traits crème.|أشكال مغرية وليلكية تتقاطع مع خطوط كريمية طويلة.
+A pale sky above deep blue and violet silhouettes.|Un ciel clair au-dessus de silhouettes bleu nuit et violettes.|سماء فاتحة فوق ظلال زرقاء وبنفسجية داكنة.
+A square canvas in cobalt and turquoise with golden accents.|Une toile carrée bleu cobalt et turquoise aux touches dorées.|لوحة مربعة بالأزرق الكوبالتي والفيروزي مع لمسات ذهبية.
+Black button-front jacket with a collage of photographs.|Veste noire à boutons ornée d’un collage de photographies.|سترة سوداء بأزرار ومجموعة من الصور الفوتوغرافية.
+Drop earrings with clusters of translucent beads on fine chains.|Boucles d’oreilles à grappes de perles translucides sur fines chaînes.|أقراط متدلية بعناقيد من الخرز الشفاف على سلاسل رفيعة.
+Cream geometric earrings with textured gold-tone edges.|Boucles d’oreilles géométriques crème aux contours dorés texturés.|أقراط هندسية كريمية بحواف ذهبية اللون.
+Slender gold-tone drops ending in white oval beads.|Boucles d’oreilles fines et dorées terminées par des perles blanches ovales.|أقراط رفيعة ذهبية اللون تنتهي بخرز أبيض بيضاوي.
+Diamond-shaped earrings in teal, mustard and warm brown.|Boucles d’oreilles en losange bleu canard, moutarde et brun.|أقراط معينية بالأزرق المخضر والأصفر الخردلي والبني.
+A pale wood workbench with an attached round seat and vise.|Établi en bois clair avec siège rond intégré et étau.|منضدة عمل خشبية فاتحة بمقعد دائري متصل وملزمة.
+A dining table with a wide top and a naturally uneven edge.|Table de repas à large plateau et bord naturel irrégulier.|طاولة طعام بسطح عريض وحافة طبيعية غير منتظمة.
+A blue floral rug with a dark border and pale fringe.|Tapis bleu à motifs floraux, bordure sombre et franges claires.|سجادة زرقاء بنقوش زهرية وإطار داكن وهدب فاتح.
+A vivid orange rug with a central medallion and intricate border.|Tapis orange vif à médaillon central et bordure finement dessinée.|سجادة برتقالية زاهية بزخرفة وسطية وإطار دقيق.
+An ivory rug with a delicate tonal pattern.|Tapis ivoire aux motifs délicats ton sur ton.|سجادة عاجية بنقوش هادئة متقاربة اللون.
+Three patterned cushions in charcoal, sand and brick red.|Trois coussins à motifs gris anthracite, sable et rouge brique.|ثلاث وسائد منقوشة بالفحمي والرملي والأحمر القرميدي.
+A pair of lamps with carved figures and cylindrical cream shades.|Paire de lampes à figures sculptées et abat-jour cylindriques crème.|مصباحان بقاعدتين منحوتتين وغطاءين أسطوانيين بلون كريمي.
+A sculptural spiral lamp with a softly striped shade.|Lampe à pied sculptural en spirale et abat-jour finement rayé.|مصباح بقاعدة لولبية منحوتة وغطاء مخطط بخطوط رفيعة.
+A dark faceted lamp base under a wide white shade.|Lampe à pied sombre facetté et large abat-jour blanc.|مصباح بقاعدة داكنة متعددة الأوجه وغطاء أبيض عريض.
+A round speckled tray with matching incense and match holders.|Plateau rond moucheté avec porte-encens et pot à allumettes assortis.|صينية مستديرة منقطة مع حامل بخور ووعاء لأعواد الثقاب.
+A sculpted face holds an incense stick above a long tray.|Un visage sculpté tient un bâton d’encens au-dessus d’un plateau allongé.|وجه منحوت يحمل عود بخور فوق صينية طويلة.
+A low, wave-shaped incense holder in warm ivory.|Porte-encens bas en forme de vague, couleur ivoire.|حامل بخور عاجي منخفض على شكل موجة.
+A group of round sculpted faces in glossy and metallic tones.|Ensemble de visages ronds sculptés aux reflets brillants et métalliques.|مجموعة وجوه مستديرة منحوتة بدرجات لامعة ومعدنية.
+A small vase and a hand-shaped dish with orange marbling.|Petit vase et coupelle en forme de mains aux marbrures orange.|مزهرية صغيرة وصحن على شكل يدين بتموجات رخامية برتقالية.
+Broad terracotta, cream and charcoal curves on a rectangular rug.|Tapis rectangulaire aux larges courbes terracotta, crème et anthracite.|سجادة مستطيلة بمنحنيات طينية وكريمية وفحمية واسعة.
+An irregular rug with rippling bands of rainbow color.|Tapis aux contours libres et aux vagues multicolores.|سجادة غير منتظمة الحواف بتموجات بألوان قوس قزح.
+A freeform rug with concentric waves of amber and orange.|Tapis organique aux vagues concentriques ambre et orange.|سجادة حرة الشكل بموجات متداخلة باللونين الكهرماني والبرتقالي.
 Clothing|Vêtements|ملابس
 Tableaux|Tableaux|لوحات
 Relaxed clothing in natural cloth.|Des vêtements décontractés en tissu naturel.|ملابس مريحة من أقمشة طبيعية.
