@@ -43,4 +43,4 @@ All data and access checks are client-side. There is no secure authentication, b
 
 ## Licensing and photography
 
-No source license was supplied. Confirm ownership and choose a license before redistribution. The existing SVG illustrations have no documented license. Verify rights or replace them, including the favicon. Generated WebP files illustrate fictional work. Replace them with licensed, accurate photography for a real shop. See [image inventory and prompts](docs/images.md).
+No source license was supplied. Confirm ownership and choose a license before redistribution. Product and creator photos currently use external Pinterest CDN URLs; exact pin ownership, authorization and redistribution rights remain unverified. Replace them with owned/licensed originals before real commerce or publication. The legacy SVG illustrations have no documented license. See [image inventory and provenance](docs/images.md).

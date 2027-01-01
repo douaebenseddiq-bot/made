@@ -114,7 +114,7 @@ class Studio {
 
   start() {
     this.fillCategories();
-    this.form.elements.image.append(...[...new Set([...products.map(p => p.images[0]), ...[1,2,3,4,5,6].map(n => `assets/p00${n}.svg`)])]
+    this.form.elements.image.append(...[...new Set(products.map(p => p.images[0]))]
       .map((value, i) => el("option", { value }, `Artwork ${i+1}`)));
     this.form.addEventListener("submit", (event) => {
       event.preventDefault();

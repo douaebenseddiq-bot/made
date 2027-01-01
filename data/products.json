@@ -7,6 +7,14 @@
     {
       "id": "cat-objects",
       "name": "Objects"
+    },
+    {
+      "id": "cat-tableaux",
+      "name": "Tableaux"
+    },
+    {
+      "id": "cat-clothing",
+      "name": "Clothing"
     }
   ],
   "creators": [
@@ -14,13 +22,25 @@
       "id": "c001",
       "name": "Noor Vale",
       "bio": "Prints inspired by the coast.",
-      "image": "assets/c001.webp"
+      "image": "https://i.pinimg.com/474x/9e/60/be/9e60be7c6b0444264e72afad7ea8053c.jpg"
     },
     {
       "id": "c002",
       "name": "Sami Orel",
       "bio": "Small objects, shaped by hand.",
-      "image": "assets/c002.webp"
+      "image": "https://i.pinimg.com/474x/13/55/59/1355596e4fb6903f5d586d14992aaab7.jpg"
+    },
+    {
+      "id": "c003",
+      "name": "Leila Thread",
+      "bio": "Relaxed clothing in natural cloth.",
+      "image": "https://i.pinimg.com/474x/4d/d7/3d/4dd73d6fef5f83475f5de103cf5b21ec.jpg"
+    },
+    {
+      "id": "c004",
+      "name": "Aya Canvas",
+      "bio": "Warm abstract tableaux for everyday rooms.",
+      "image": "https://i.pinimg.com/474x/9c/ea/ac/9ceaac6c98903603d67a36be7e95035e.jpg"
     }
   ],
   "products": [
@@ -32,7 +52,7 @@
       "categoryId": "cat-prints",
       "creatorId": "c001",
       "images": [
-        "assets/p001.webp"
+        "https://i.pinimg.com/474x/9e/60/be/9e60be7c6b0444264e72afad7ea8053c.jpg"
       ],
       "stock": 8,
       "tags": [
@@ -52,7 +72,7 @@
       "categoryId": "cat-prints",
       "creatorId": "c001",
       "images": [
-        "assets/p002.webp"
+        "https://i.pinimg.com/474x/bb/8e/82/bb8e82d70c4619a9c646988ebbd1cdf3.jpg"
       ],
       "stock": 0,
       "tags": [
@@ -72,7 +92,7 @@
       "categoryId": "cat-objects",
       "creatorId": "c002",
       "images": [
-        "assets/p003.webp"
+        "https://i.pinimg.com/474x/13/55/59/1355596e4fb6903f5d586d14992aaab7.jpg"
       ],
       "stock": 3,
       "tags": [
@@ -88,7 +108,7 @@
       "categoryId": "cat-prints",
       "creatorId": "c001",
       "images": [
-        "assets/p004.webp"
+        "https://i.pinimg.com/474x/d9/75/d1/d975d12b6d711d857ba8718c2b3ca677.jpg"
       ],
       "stock": 5,
       "tags": [],
@@ -106,7 +126,7 @@
       "categoryId": "cat-objects",
       "creatorId": "c002",
       "images": [
-        "assets/p005.webp"
+        "https://i.pinimg.com/474x/9c/71/d5/9c71d577e6d430c2cadf7f22eac13bc2.jpg"
       ],
       "stock": 6,
       "tags": [],
@@ -120,11 +140,71 @@
       "categoryId": "cat-prints",
       "creatorId": "c001",
       "images": [
-        "assets/p006.webp"
+        "https://i.pinimg.com/474x/00/29/31/0029318e5851e4d057d48b97724b88cb.jpg"
       ],
       "stock": 10,
       "tags": [],
       "featured": false
+    },
+    {
+      "id": "p007",
+      "name": "Linen Atelier Shirt",
+      "description": "A relaxed natural-cloth shirt.",
+      "price": 4200,
+      "categoryId": "cat-clothing",
+      "creatorId": "c003",
+      "images": [
+        "https://i.pinimg.com/474x/4d/d7/3d/4dd73d6fef5f83475f5de103cf5b21ec.jpg"
+      ],
+      "stock": 7,
+      "tags": [
+        "clothing",
+        "linen"
+      ],
+      "featured": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    {
+      "id": "p008",
+      "name": "Ochre Field",
+      "description": "A warm abstract tableau for a quiet room.",
+      "price": 3600,
+      "categoryId": "cat-tableaux",
+      "creatorId": "c004",
+      "images": [
+        "https://i.pinimg.com/474x/9c/ea/ac/9ceaac6c98903603d67a36be7e95035e.jpg"
+      ],
+      "stock": 4,
+      "tags": [
+        "tableau",
+        "abstract"
+      ],
+      "featured": true,
+      "sizes": [
+        "30 × 40 cm",
+        "50 × 70 cm"
+      ]
+    },
+    {
+      "id": "p009",
+      "name": "Clay Loop Vase",
+      "description": "A sculptural ceramic vase with a soft loop silhouette.",
+      "price": 3900,
+      "categoryId": "cat-objects",
+      "creatorId": "c002",
+      "images": [
+        "https://i.pinimg.com/474x/3a/ab/fa/3aabfad275049d26c26973261aa5cdf8.jpg"
+      ],
+      "stock": 2,
+      "tags": [
+        "ceramic",
+        "vase"
+      ],
+      "featured": true
     }
   ]
 }

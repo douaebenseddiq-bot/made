@@ -1,4 +1,34 @@
-# Demo image inventory
+# Image inventory
+
+The current product and creator photos are Pinterest image URLs. They are external
+references, not licensed or authorized local assets. Pinterest search results were
+used to choose the images; exact pin ownership, creator authorization and redistribution
+rights remain unverified. Replace these URLs with owned/licensed originals before
+real commerce or publication.
+
+The external image URLs currently use Pinterest's 474px CDN variants. Resolution is
+limited, so detail zoom will be soft. No AI-generated product picture is used.
+
+## Current Pinterest sources
+
+- Ceramic / objects: https://i.pinimg.com/474x/13/55/59/1355596e4fb6903f5d586d14992aaab7.jpg
+- Ceramic / objects: https://i.pinimg.com/474x/9c/71/d5/9c71d577e6d430c2cadf7f22eac13bc2.jpg
+- Ceramic / objects: https://i.pinimg.com/474x/3a/ab/fa/3aabfad275049d26c26973261aa5cdf8.jpg
+- Tableaux / prints: https://i.pinimg.com/474x/9e/60/be/9e60be7c6b0444264e72afad7ea8053c.jpg
+- Tableaux / prints: https://i.pinimg.com/474x/bb/8e/82/bb8e82d70c4619a9c646988ebbd1cdf3.jpg
+- Tableaux / prints: https://i.pinimg.com/474x/d9/75/d1/d975d12b6d711d857ba8718c2b3ca677.jpg
+- Tableaux / prints: https://i.pinimg.com/474x/00/29/31/0029318e5851e4d057d48b97724b88cb.jpg
+- Tableaux / prints: https://i.pinimg.com/474x/9c/ea/ac/9ceaac6c98903603d67a36be7e95035e.jpg
+- Clothing: https://i.pinimg.com/474x/4d/d7/3d/4dd73d6fef5f83475f5de103cf5b21ec.jpg
+- Clothing: https://i.pinimg.com/474x/2f/38/00/2f3800c8709a7ac1c88cb72a6f0f6ba1.jpg
+
+Pinterest search URLs used:
+
+- https://www.pinterest.com/search/pins/?q=ceramic%20product%20photography
+- https://www.pinterest.com/search/pins/?q=paintings%20wall%20art%20product%20photography
+- https://www.pinterest.com/search/pins/?q=clothing%20fashion%20product%20photography
+
+# Legacy demo image inventory
 
 The built-in image generator produced the hero and two square contact sheets. Their individual panels were extracted and encoded locally as WebP. No external image services are required.
 
