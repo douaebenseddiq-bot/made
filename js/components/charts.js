@@ -1,7 +1,7 @@
 import { el } from "./dom.js";
 
-// Theme colours only: see --c1 to --c6 in tokens.css.
-const color = (i) => `var(--c${(i % 6) + 1})`;
+// Theme colours only: see --c1 to --c10 in tokens.css.
+const color = (i) => `var(--c${(i % 10) + 1})`;
 const svg = (tag, attrs = {}, ...children) => {
   const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
   for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);

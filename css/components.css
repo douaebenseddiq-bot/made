@@ -64,7 +64,7 @@ output:not(:empty) { display:block; padding:var(--space-3); background:var(--was
 #choices button:is(:hover,[aria-pressed=true]) { color:var(--accent); border-color:currentColor }
 .product-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space-5) var(--gap) }
 .product-card { position:relative; display:flex; flex-direction:column; align-items:start }
-.product-card__art { aspect-ratio:1; width:100%; border-radius:var(--radius); transition:filter .2s }
+.product-card__art { object-fit:contain; aspect-ratio:1; width:100%; border-radius:var(--radius); transition:filter .2s }
 .product-card a { width:100% }
 .product-card a:hover { color:var(--accent) }
 .product-card a:hover img { filter:brightness(.92) }

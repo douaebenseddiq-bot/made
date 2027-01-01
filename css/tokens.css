@@ -3,6 +3,7 @@
   --paper:#fbf8f1; --surface:#fffdf8; --wash:#f3ebdd; --line:#d8cfc0;
   --ink:#1c1915; --muted:#665d53; --accent:#a73710; --rust:#b23b12; --white:#fff;
   --c1:var(--accent); --c2:#346458; --c3:#74518b; --c4:#92650c; --c5:#245491; --c6:#705551;
+  --c7:#7a2745; --c8:#126e86; --c9:#53592b; --c10:#363250;
   --font-title: Georgia,"Times New Roman",serif;
   --font-text:"Segoe UI",Arial,sans-serif;
   --space-1:.25rem; --space-2:.5rem; --space-3:1rem; --space-4:1.5rem; --space-5:2.5rem; --space-6:4.5rem;
@@ -14,5 +15,6 @@
   --paper:#171513; --surface:#24201d; --wash:#2d2620; --line:#51483e;
   --ink:#fff7e9; --muted:#d1c5b6; --accent:#ff9868;
   --c2:#8dcbb5; --c3:#d2a4ea; --c4:#eac673; --c5:#a7c9f9; --c6:#efadab;
+  --c7:#fc86bb; --c8:#77ddf6; --c9:#ccd27a; --c10:#a391ff;
 }
 @media(max-width:48rem){:root{--nav-height:4.4rem;--gutter:4.5vw}}
